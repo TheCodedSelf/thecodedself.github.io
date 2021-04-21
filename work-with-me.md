@@ -3,6 +3,7 @@ layout: single
 permalink: /work-with-me/
 header_alignment: center
 sidebar: true
+hide_banner: true
 author_profile: false
 header_alignment: center
 title: App development as it should be

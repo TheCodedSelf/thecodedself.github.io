@@ -44,6 +44,26 @@
   }
 }
 
+.sidebar__right_banner {
+  margin-bottom: 1em;
+
+  @include breakpoint(max-width ($large + 70px)) {
+    display:none;
+  }
+
+  @include breakpoint($large) {
+    position: fixed;
+    right: 20px;
+    top: 2em;
+    z-index: 20;
+    width: $right-sidebar-width-narrow;
+  }
+
+  @include breakpoint($x-large + 200px) {
+    width: $right-sidebar-width;
+  }
+}
+
 .sidebar__right {
   margin-bottom: 1em;
 

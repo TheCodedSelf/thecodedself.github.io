@@ -1,0 +1,8 @@
+{% if page.hide_banner %}
+{% else %}
+<div class="sidebar__right_banner">
+  <a href="https://www.raywenderlich.com/books/ios-app-distribution-best-practices/v1.0" target="_blank" onclick=”ga(‘send’, ‘event’, ‘Book’, ‘BannerClick’, ‘App Distribution Book Banner Click’);“>
+    <img src="{{ site.url }}/assets/images/Banner/app-dist-banner.png"/>
+  </a>
+</div>
+{% endif %}
