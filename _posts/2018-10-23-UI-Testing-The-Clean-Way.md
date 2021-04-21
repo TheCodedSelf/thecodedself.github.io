@@ -2,7 +2,7 @@
 title: "UI Testing the Clean Way"
 ---
 
-I write software, and sometimes I write bugs. Sometimes I write a _lot_ of bugs. But, when I do, I catch them early with testing.
+I write software, and sometimes I write bugs. But, when I do, I catch them early with testing.
 
 I do manual tests before I commit, I write unit tests as I write my code. Lately, I've also been getting into writing UI tests.
 
