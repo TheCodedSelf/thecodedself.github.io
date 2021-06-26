@@ -44,9 +44,9 @@ header_alignment: center
 
 # Work History
 
-![Software Developer at Capture Integration]({{ site.url }}/assets/images/Resume/CaptureIntegration.png){: .align-left}
-<h2 class="rightAlignedHeader">Capture Integration</h2>
-<h4 class="rightAlignedHeader">iOS & macOS Developer (March 2018 - Present)</h4>
+![Software Developer at ShotFlow]({{ site.url }}/assets/images/Resume/ShotFlow.png){: .align-left}
+<h2 class="rightAlignedHeader">ShotFlow</h2>
+<h4 class="rightAlignedHeader">Lead iOS & macOS Developer (March 2018 - Present)</h4>
 <i class="rightAlignedHeader">Remote</i>
 <p style="clear:both;">
 A remote position for a US-based company as the sole iOS and macOS developer. Created and maintained the ShotFlow Samples & Styling iOS app. Took control of development of the ShotFlow Capture macOS app. Contributed to web development, and aided in recruiting of a dedicated web developer. Served as JIRA administrator and self-declared scrum master.
@@ -86,7 +86,7 @@ I worked to improve our development environment by writing build and deployment 
 <h4 class="rightAlignedHeader">Software Engineer (Aug 2013 - July 2014)</h4>
 <i class="rightAlignedHeader">Johannesburg, South Africa</i>
 <p style="clear:both;">
-While I was studying for my degree, I worked at K2 to gain experience. I worked on a Silverlight application in C#. Working on UI and user experience tasks gave me keen attention to detail while I also developed skills in troubleshooting and debugging.
+I joined K2 while studying for my degree where I converted a Windows Forms app to a more modern Silverlight application in C#. Focusing on UI and user experience tasks gave me keen attention to detail while I also developed skills in troubleshooting and debugging.
 </p>
 
 # Education
