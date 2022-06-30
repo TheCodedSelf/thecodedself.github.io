@@ -16,13 +16,14 @@ header_alignment: center
     <li class="skill-5">iOS</li>
     <li class="skill-5">macOS</li>
     <li class="skill-5">Swift</li>
+    <li class="skill-5">SwiftUI</li>
     <li class="skill-5">Unit Testing</li>
     <li class="skill-5">Objective-C</li>
     <li class="skill-5">Git</li>
     <li class="skill-5">Core Data</li>
+    <li class="skill-5">Continuous Integration</li>
     <li class="skill-5">JIRA</li>
     <li class="skill-5">Agile</li>
-    <li class="skill-4">Continuous Integration</li>
     <li class="skill-4">RxSwift</li>
     <li class="skill-4">Javascript</li>
     <li class="skill-4">React Native</li>
@@ -31,7 +32,6 @@ header_alignment: center
     <li class="skill-4">UI Testing</li>
     <li class="skill-4">Mentoring & Teaching</li>
     <li class="skill-4">HTML/CSS</li>
-    <li class="skill-3">SwiftUI</li>
     <li class="skill-3">Node.js</li>
     <li class="skill-3">Android</li>
     <li class="skill-3">C#</li>
@@ -44,13 +44,14 @@ header_alignment: center
 
 # Work History
 
-![Software Developer at ShotFlow]({{ site.url }}/assets/images/Resume/ShotFlow.png){: .align-left}
+![Lead iOS/macOS Developer  at ShotFlow]({{ site.url }}/assets/images/Resume/ShotFlow.png){: .align-left}
 <h2 class="rightAlignedHeader">ShotFlow</h2>
 <h4 class="rightAlignedHeader">Lead iOS & macOS Developer (March 2018 - Present)</h4>
 <i class="rightAlignedHeader">Remote</i>
 <p style="clear:both;">
-A remote position for a US-based company as the sole iOS and macOS developer. Created and maintained the ShotFlow Samples & Styling iOS app. Took control of development of the ShotFlow Capture macOS app. Contributed to web development, and aided in recruiting of a dedicated web developer. Served as JIRA administrator and self-declared scrum master.
+A remote position for a US-based company as the team lead for iOS and macOS. Created and maintained the company's two iOS and macOS apps. Led the growing iOS/macOS team, overseeing the apps' architectural direction. 
 </p>
+Toured the facilities of clients across the US to cultivate an expertise in ShotFlow's target industry. Defined well fleshed out features and helped plan the product roadmap. Managed the recruitment process for developers and QA testers. Served as JIRA administrator and scrum master.
 
 <h2 class="rightAlignedHeader">Freelance Software Developer</h2>
 <h4 class="rightAlignedHeader">(2018)</h4>
@@ -58,6 +59,7 @@ A remote position for a US-based company as the sole iOS and macOS developer. Cr
 <p style="clear:both;">
 I worked closely with clients to provide iOS, React Native, and Node.js solutions for their business needs. I also built roadmaps and provided consulting to clients while developing their mobile solutions.
 </p>
+I continue to consult for some projects today.
 
 ![Intermediate Software Engineer at Entelect]({{ site.url }}/assets/images/Resume/EntelectLogo.jpg){: .align-left}
 <h2 class="rightAlignedHeader">Entelect</h2>
