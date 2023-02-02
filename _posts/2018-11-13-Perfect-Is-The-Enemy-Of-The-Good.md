@@ -3,7 +3,7 @@ title: "Perfect is the Enemy of the Good"
 ---
 
 <h3 style="margin-top: 0px; color: #777777;">
-<em>How an Architecture Can Cripple Development</em>
+<em>How the Wrong Architecture Can Cripple Development</em>
 </h3>
 
 ---
