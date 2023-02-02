@@ -7,11 +7,10 @@ header_alignment: center
 
 <p style="margin-top:20px;text-align:center"><img alt="Keegan Rush iOS Software Developer" src="{{ site.url }}/assets/images/Keegan Rush Software Developer.png" height="300px" width="300px"/></p>
 
-I'm a freelance software developer, currently specialising in **mobile app development**. I'm from Johannesburg, South Africa, and currently living in Poland. I **work remotely**. I help my clients to develop successful mobile solutions, and provide guidance to other developers looking to get into Swift and iOS.
+Keegan is an iOS software developer at heart, but currently working with Go and React in order to streamline your mobile app releases at Runway. He is from Johannesburg, South Africa, and currently living in Poland. Keegan loves to build iOS apps in organizations big and small and to provide guidance to other developers looking to get into Swift and iOS.
 
-I've been a professional software developer since 2013 and hold a **B.Sc. in Computer Systems**. I started doing mobile app development in 2014, with the bulk of that in iOS.
+Keegan started mobile app development in 2014, with the bulk of that in iOS after he eventually realized that Windows Phone was going nowhere fast.
 
-Each day I try to improve my skill set by watching conference talks, reading articles, or listening to podcasts. My favourite areas of focus are **Swift and iOS development**, functional programming, programming practices, and clean software architectures.
+He's an avid long distance runner who loses himself in sci-fi audiobooks while he runs. In his spare time, you can usually find him watching a good movie, playing retro games or hacking around on an Arduino.
 
-I'm an avid long distance runner. I love listening to podcasts on programming, health, or personal development while I run. I read every day, but it's obviously not enough, as my 'Books To Read' list is already in the hundreds and shows no signs of coming down.
-
+Each day Keegan sharpens the saw by reading the latest development articles over his morning coffee and building prototype apps. His favourite areas of focus are Swift and iOS development but he also likes to focus on general software practices.
