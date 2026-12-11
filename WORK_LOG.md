@@ -33,3 +33,4 @@
 - 2026-12-11: Experience: the Independent stint now sits apart from past jobs, as an always-open tinted card marked Current in place of dates, per owner request, so the current role stands out from the accordion of past ones.
 - 2026-12-11: Experience's Current card opens with a "Focus: Mobile release engineering" panel, per owner request, so what Keegan does now stands out from the broader freelance history.
 - 2026-12-11: GA4 turned on with the owner's measurement ID (`G-LFH9L26K6K`); cookie consent is logged as an open decision in `TODO.md`.
+- 2026-12-11: Went live: merged `astro-migration` into `master` (merge commit, so rollback is one revert) and pushed; build and `verify-urls` passed locally first. Pages source still has to be switched to GitHub Actions by the owner.
