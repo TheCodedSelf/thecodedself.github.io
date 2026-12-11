@@ -1,5 +1,6 @@
 ---
-// Secondary offer: general software help for problems that aren't mobile releases or Apple apps.
+// Secondary offer: general tech help (automation, integrations, smarter products) for problems that aren't mobile releases or Apple apps.
+// Copy describes the irritation rather than the tool, and avoids the word "software" per owner direction.
 // Kept deliberately small; workflow automation and smarter products may become their own pages later.
 import ServiceLayout from "../layouts/ServiceLayout.astro";
 import { otherServices } from "../site";
@@ -7,17 +8,18 @@ const service = otherServices.find((s) => s.href === "/software-projects/")!;
 ---
 <ServiceLayout
   service={service}
-  lede="Is something irritating you or your team? If there's a job you could do more efficiently with the help of software, I'm happy to help."
+  lede="Is something irritating you or your team? If a job takes too long, goes wrong too often or relies on one person remembering it, there's usually a better way. I'm happy to help find it."
   enquiryLabel="Tell me about it"
   contactPrompt="Tell me what's getting in the way."
 >
   <section aria-labelledby="the-kind-of-thing">
     <h2 id="the-kind-of-thing">The kind of thing I mean</h2>
     <ul class="situations">
-      <li>A repetitive job someone does by hand every week.</li>
-      <li>A workflow held together by spreadsheets and copy-paste.</li>
-      <li>Tools that don't talk to each other.</li>
-      <li>A product that could be smarter about what it already knows.</li>
+      <li>The same job done by hand every week.</li>
+      <li>Tools that don't talk to each other, so people copy, paste and retype.</li>
+      <li>A product or process that could be smarter about what it already knows.</li>
+      <li>Finding out what's going on means asking around.</li>
+      <li>A spreadsheet that quietly became the system, or a tool you wish existed.</li>
     </ul>
   </section>
 

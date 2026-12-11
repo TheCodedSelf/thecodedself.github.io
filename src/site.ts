@@ -68,8 +68,8 @@ export const otherServices: Service[] = [
   {
     title: "Something else irritating you?",
     href: "/software-projects/",
-    summary: "A repetitive job, a spreadsheet workflow or a product that could be smarter. If software could help, tell me about it.",
-    enquirySubject: "Software project",
+    summary: "A repetitive job, tools that don't talk to each other, or something that could be smarter. Tell me what's slowing you down.",
+    enquirySubject: "Tech project",
   },
 ];
 
