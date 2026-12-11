@@ -47,7 +47,10 @@ export function postExcerpt(post: Post, maxLength = 220): string {
   const paragraphs = (post.body ?? "").split(/\n\s*\n/);
   const isProseParagraph = (block: string) => {
     const trimmed = block.trim();
-    return trimmed.length > 0 && !/^(#|>|!\[|```|<|\\-|- |\* |\d+\. |\|)/.test(trimmed);
+    // A thematic break (---, ***, ___) slipped past the list-marker check below and became the whole
+    // excerpt for posts that put one after an HTML subtitle, so rules are rejected explicitly.
+    const isThematicBreak = /^([-*_])(\s*\1){2,}$/.test(trimmed);
+    return trimmed.length > 0 && !isThematicBreak && !/^(#|>|!\[|```|<|\\-|- |\* |\d+\. |\|)/.test(trimmed);
   };
   const firstProse = paragraphs.find(isProseParagraph) ?? "";
   const text = proseFromMarkdown(firstProse);

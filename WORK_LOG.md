@@ -7,3 +7,4 @@
 - 2026-12-11: Replaced "leave a comment" prompts in five posts with an email link, since the site no longer has comments.
 - 2026-12-11: `LICENSE.txt` now names Keegan Rush instead of the Minimal Mistakes author; the theme code it covered is gone.
 - 2026-12-11: Added `TODO.md` to track actions only the owner can take (GA4 ID, cutover).
+- 2026-12-11: Post excerpts skip thematic breaks (`---`), which had become the whole home-page preview for "Perfect is the Enemy of the Good".
