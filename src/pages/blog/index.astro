@@ -1,0 +1,7 @@
+---
+// The writing archive's first page at /blog/: the newest posts.
+import BlogPage from "../../components/BlogPage.astro";
+import { chunkIntoBlogPages, getPostsNewestFirst } from "../../lib/posts";
+const pages = chunkIntoBlogPages(await getPostsNewestFirst());
+---
+<BlogPage posts={pages[0] ?? []} pageNumber={1} pageCount={pages.length} />

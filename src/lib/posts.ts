@@ -1,4 +1,4 @@
-// Blog post queries and derived reading details (URLs, excerpts, reading time, home page pages).
+// Blog post queries and derived reading details (URLs, excerpts, reading time, archive pages).
 import { getCollection, type CollectionEntry } from "astro:content";
 import { site } from "../site";
 
@@ -14,12 +14,15 @@ export function postPath(post: Post): string {
   return `/${post.id}/`;
 }
 
-/** The home page's chunks of posts; page 1 is "/" and page N is "/pageN/", matching the old Jekyll paginator. */
-export function homePagePath(pageNumber: number): string {
-  return pageNumber === 1 ? "/" : `/page${pageNumber}/`;
+/**
+ * The writing archive's pages: page 1 is "/blog/" and page N is "/blog/pageN/".
+ * The Jekyll paginator's old "/pageN/" paths redirect here (see astro.config.mjs).
+ */
+export function blogPagePath(pageNumber: number): string {
+  return pageNumber === 1 ? "/blog/" : `/blog/page${pageNumber}/`;
 }
 
-export function chunkIntoHomePages(posts: Post[]): Post[][] {
+export function chunkIntoBlogPages(posts: Post[]): Post[][] {
   const pages: Post[][] = [];
   for (let start = 0; start < posts.length; start += site.postsPerPage) {
     pages.push(posts.slice(start, start + site.postsPerPage));

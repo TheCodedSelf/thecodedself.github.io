@@ -161,27 +161,132 @@ h3 {
   color: var(--muted);
 }
 
-/* Home page */
+/* Home page: one column of sections, each opened by a rule so the long page stays easy to scan. */
 
-.intro {
-  display: flex;
-  gap: 1.25rem;
-  align-items: center;
-  margin-block: 1rem 3rem;
+.home section {
+  padding-block: 1rem 1.5rem;
 }
 
-.intro img {
-  flex: none;
+.home section + section {
+  border-top: 1px solid var(--border);
+}
+
+.home h2 {
+  margin-top: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.home h3 {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+}
+
+.home-hero img {
+  display: block;
+  width: 7rem;
+  height: 7rem;
   border-radius: 50%;
   object-fit: cover;
 }
 
-.intro h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.6rem;
+.home-hero h1 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
 }
 
-.intro p {
+.lede {
+  font-size: 1.3rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.button-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--bg);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+}
+
+.contact-address {
+  color: var(--muted);
+}
+
+.situations,
+.principles,
+.proof {
+  padding-left: 1.25rem;
+}
+
+.situations li,
+.principles li,
+.proof li {
+  margin-block: 0.5rem;
+}
+
+.offer dt {
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+
+.offer dd {
+  margin: 0.25rem 0 0;
+}
+
+.steps {
+  padding-left: 1.5rem;
+}
+
+.steps li {
+  margin-block: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.latest-posts {
+  padding: 0;
+  list-style: none;
+}
+
+.latest-posts li {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.latest-posts a {
+  font-weight: 600;
+}
+
+.archive-intro {
+  margin-bottom: 1rem;
+}
+
+.archive-intro h1 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+}
+
+.archive-intro p {
   margin: 0;
   color: var(--muted);
 }

@@ -1,5 +1,6 @@
-// Checks the built site still serves every URL the Jekyll site published, plus the feed and sitemap,
-// and that every root-relative image or link in the output points at a file that exists.
+// Checks the built site still serves every URL the Jekyll site published (as a page or a redirect to one),
+// plus the current pages, feed and sitemap, and that every root-relative image or link in the output
+// (including each redirect's target) points at a file that exists.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -12,7 +13,8 @@ const builtFileForPath = (path) => {
   return decoded.endsWith("/") ? join(outputDir, decoded, "index.html") : join(outputDir, decoded);
 };
 
-for (const path of [...legacyPaths, "/feed.xml", "/sitemap.xml", "/favicon.ico", "/CNAME"]) {
+const currentPaths = ["/blog/", "/blog/page2/", "/feed.xml", "/sitemap.xml", "/favicon.ico", "/CNAME"];
+for (const path of [...legacyPaths, ...currentPaths]) {
   if (!existsSync(builtFileForPath(path))) failures.push(`missing page: ${path}`);
 }
 

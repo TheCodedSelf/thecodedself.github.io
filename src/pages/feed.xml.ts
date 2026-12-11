@@ -12,7 +12,7 @@ function withAbsoluteUrls(html: string): string {
 export const GET: APIRoute = async () => {
   const posts = await getPostsNewestFirst();
   return rss({
-    title: site.title,
+    title: site.blogTitle,
     description: site.description,
     site: site.url,
     trailingSlash: true,

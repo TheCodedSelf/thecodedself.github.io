@@ -1,12 +1,13 @@
 // Sitemap at /sitemap.xml, the path search engines already know from the Jekyll site.
+// Lists live pages only; old paths that now redirect (/about/, /work-with-me/, /pageN/) are left out.
 import type { APIRoute } from "astro";
-import { chunkIntoHomePages, getPostsNewestFirst, homePagePath, postPath } from "../lib/posts";
+import { chunkIntoBlogPages, getPostsNewestFirst, blogPagePath, postPath } from "../lib/posts";
 import { navigation, site } from "../site";
 
 export const GET: APIRoute = async () => {
   const posts = await getPostsNewestFirst();
-  const homePages = chunkIntoHomePages(posts).map((_, index) => homePagePath(index + 1));
-  const paths = [...homePages, ...navigation.map((link) => link.href), ...posts.map(postPath)];
+  const blogPages = chunkIntoBlogPages(posts).map((_, index) => blogPagePath(index + 1));
+  const paths = [...new Set(["/", ...blogPages, ...navigation.map((link) => link.href), ...posts.map(postPath)])];
   const urls = paths.map((path) => `  <url><loc>${new URL(path, site.url).href}</loc></url>`).join("\n");
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   return new Response(body, { headers: { "Content-Type": "application/xml" } });

@@ -8,3 +8,6 @@
 - 2026-12-11: `LICENSE.txt` now names Keegan Rush instead of the Minimal Mistakes author; the theme code it covered is gone.
 - 2026-12-11: Added `TODO.md` to track actions only the owner can take (GA4 ID, cutover).
 - 2026-12-11: Post excerpts skip thematic breaks (`---`), which had become the whole home-page preview for "Perfect is the Enemy of the Good".
+- 2026-12-11: The home page is now a personal introduction and mobile release consulting page (merging About and Work With Me); posts moved to `/blog/`, per owner direction to make the blog secondary. Old `/about/`, `/work-with-me/` and `/pageN/` paths redirect, and `verify-urls` checks the new pages and redirect targets.
+- 2026-12-11: The site shows "Keegan Rush" as its name; "The Coded Self" stays as the blog's name and the RSS feed title so subscribers see no change.
+- 2026-12-11: Home copy draws on the approved wording in the `mobile-release-consulting` positioning brief (Runway line, droidcon talk, audit, handover finish line). Contact uses email links only until booking and enquiry destinations are decided.

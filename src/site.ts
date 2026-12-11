@@ -1,15 +1,20 @@
 // Site-wide identity, navigation and analytics settings shared by every page and feed.
 
 export const site = {
-  title: "The Coded Self",
+  // The name readers see in the header and page titles.
+  title: "Keegan Rush",
+  // The blog's original name, kept for the writing archive and its RSS feed so subscribers see no change.
+  blogTitle: "The Coded Self",
   url: "https://www.thecodedself.com",
   description:
-    "A software developer that strives to write clean software that enables businesses to solve problems. Keegan specializes in all things Apple, especially iOS. He loves experimenting with different tech and different ways of thinking.",
+    "Keegan Rush helps mobile teams make iOS and Android releases easier to run, easier to see and easier to hand over. Fractional release management and hands-on consulting, based in the EU.",
   author: {
     name: "Keegan Rush",
     avatar: "/assets/images/Keegan Rush Software Developer.png",
     location: "Poznań, Poland",
   },
+  // Candidate consulting address for the draft; the final public address is still the owner's decision.
+  contactEmail: "thecodedself@gmail.com",
   // GA4 measurement ID ("G-…"). Analytics stays off until this is set.
   googleAnalyticsId: "",
   postsPerPage: 5,
@@ -23,8 +28,7 @@ export interface NavigationLink {
 }
 
 export const navigation: NavigationLink[] = [
-  { title: "Work With Me", href: "/work-with-me/" },
-  { title: "About", href: "/about/" },
+  { title: "Writing", href: "/blog/" },
   { title: "Portfolio", href: "/portfolio/" },
   { title: "Resume", href: "/resume/" },
 ];

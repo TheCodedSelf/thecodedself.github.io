@@ -26,7 +26,7 @@ const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="alternate" type="application/rss+xml" title={site.title} href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.blogTitle} href="/feed.xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content={kind} />
     <meta property="og:site_name" content={site.title} />

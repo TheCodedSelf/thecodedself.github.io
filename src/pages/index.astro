@@ -1,7 +1,192 @@
 ---
-// Home page: the newest posts.
-import HomePage from "../components/HomePage.astro";
-import { chunkIntoHomePages, getPostsNewestFirst } from "../lib/posts";
-const pages = chunkIntoHomePages(await getPostsNewestFirst());
+// Home page: who Keegan is, what he can be hired for, what working with him is like, and how to get in touch.
+// The writing archive is secondary and lives at /blog/; the latest few posts are linked at the end.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import PostMeta from "../components/PostMeta.astro";
+import { getPostsNewestFirst, postPath, readingMinutes } from "../lib/posts";
+import { site } from "../site";
+
+const latestPosts = (await getPostsNewestFirst()).slice(0, 3);
 ---
-<HomePage posts={pages[0] ?? []} pageNumber={1} pageCount={pages.length} />
+<BaseLayout>
+  <div class="home">
+    <section class="home-hero" aria-labelledby="hello">
+      <img src={site.author.avatar} alt="Keegan Rush" width="112" height="121" />
+      <h1 id="hello">Hi, I'm Keegan Rush.</h1>
+      <p class="lede">
+        I help mobile teams make releases easier to run, easier to see and easier to hand over.
+      </p>
+      <p>
+        I've been building and shipping apps since 2015. I helped build mobile release tooling at Runway, which
+        showed me how many different ways teams ship. Now I work directly with teams as
+        an EU-based fractional release manager or hands-on consultant: one accountable person, a clear job,
+        and a release process your team can run without me.
+      </p>
+      <ContactLinks />
+    </section>
+
+    <section id="work-with-me" aria-labelledby="releases">
+      <h2 id="releases">Mobile releases your team can run without me</h2>
+      <p>
+        Most release pain isn't a code problem. It's a build only one person knows how to produce, a checklist
+        that lives in someone's head, and a thread asking whether the build is ready yet.
+      </p>
+
+      <h3>Does this sound familiar?</h3>
+      <ul class="situations">
+        <li>Only one person knows how to ship, and nobody likes it when they're on holiday.</li>
+        <li>QA isn't sure which build they're meant to test.</li>
+        <li>Every release, someone asks in Slack whether the build is ready.</li>
+        <li>Store review throws a spanner in the works and the release plan falls apart.</li>
+        <li>Getting one release out takes so long that you ship less often than you'd like, and a hotfix is harder than it should be.</li>
+        <li>Client or white-label apps each have their own accounts, sign-offs and timelines, so every new app adds another round of the same checks.</li>
+      </ul>
+
+      <h3>What I do about it</h3>
+      <dl class="offer">
+        <dt>Automate the repeatable work</dt>
+        <dd>
+          I start by tracing how a release actually happens today, then automate what makes sense for your team:
+          builds, signing, checks, distribution, store uploads and handoffs. Where it's practical, I work with
+          the tools you already use.
+        </dd>
+        <dt>Make release status visible</dt>
+        <dd>
+          Your team gets one reliable place to see which build is going out, what passed, what's blocked and who
+          needs to act. That might be a dashboard, or a view in a tool you already have.
+        </dd>
+        <dt>Leave your team equipped to run it</dt>
+        <dd>
+          I document the workflow and its exceptions, including when to pause a rollout and how to get a hotfix out.
+          We run a real release together, and you keep the access, configuration and a runbook your team can
+          maintain. I can stay on as backup if we agree on that, but the process shouldn't live in my head.
+        </dd>
+      </dl>
+      <p>
+        I'm happy to get hands-on and help run your releases while we fix the process. The finish line is simple:
+        your team runs the next release, and I'm there as backup.
+      </p>
+      <p>
+        One app with a painful release process is a great fit. So are agencies, white-label teams and businesses
+        looking after several apps.
+      </p>
+
+      <h3>How we'd start</h3>
+      <ol class="steps">
+        <li>
+          <strong>A free intro call.</strong> We talk about your apps, your team and what's getting in the way. If
+          I'm not the right fit, I'll say so.
+        </li>
+        <li>
+          <strong>Walk through a real release.</strong> We map the tools, owners, approvals and handoffs. This can
+          be a standalone release audit: you get a map of how you ship today and the few fixes that would make
+          the biggest difference. Take the plan and run with it, or bring me in to help.
+        </li>
+        <li>
+          <strong>Improve the workflow together.</strong> We fix the biggest bottlenecks first, automate the
+          repeatable steps and keep human approval where it matters.
+        </li>
+        <li>
+          <strong>Your team runs the next release.</strong> I'm there as backup. Follow-up support is available
+          if you want it, not something you need to keep shipping.
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="other-help">
+      <h2 id="other-help">Other ways I can help</h2>
+      <dl class="offer">
+        <dt>Get an app ready to ship</dt>
+        <dd>
+          You have a working build, maybe a prototype or code a coding agent helped write, and you need someone to
+          take responsibility for the real-world part: signing, privacy details, the store listing, review
+          readiness and submission, and working through a rejection if one comes. Nobody can promise approval,
+          but I can make sure you're not caught out by the avoidable things.
+        </dd>
+        <dt>Rescue or modernize an Apple app</dt>
+        <dd>
+          I like untangling older apps and doing the deeper work with Apple's frameworks across iPhone, iPad and
+          Mac. Where there's a clear problem to solve, I can help hands-on or as a tech lead.
+        </dd>
+        <dt>Something else irritating you?</dt>
+        <dd>
+          A repetitive job, a workflow held together by spreadsheets, a product that could be smarter. If software
+          could make it better, tell me about it.
+        </dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="how-i-work">
+      <h2 id="how-i-work">What it's like to work with me</h2>
+      <ul class="principles">
+        <li><strong>You work with me directly.</strong> No account manager, no handoff to someone you haven't met.</li>
+        <li><strong>I look before I fix.</strong> I start with how your team actually works, not how a tool says it should.</li>
+        <li><strong>We agree before I build.</strong> We settle what's worth fixing first, and I'll tell you what I'd leave alone and why.</li>
+        <li><strong>I'll be straight with you.</strong> If something deserves another look, I'll say so. I'm clear about what's done and what still needs checking, and I own my mistakes.</li>
+        <li><strong>Simple beats clever.</strong> I'd rather make a small change that works than start an ambitious rebuild.</li>
+        <li><strong>Someone on your team can take over.</strong> Documentation and a real release together are part of the job, not an extra.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="background">
+      <h2 id="background">Background</h2>
+      <ul class="proof">
+        <li>
+          <strong>Runway.</strong> At Runway, I helped build a platform that automates mobile releases and brings
+          release status together across the tools teams already use. That work gave me a view into how
+          different teams ship and where their processes get stuck. I'm independent now, and this work isn't
+          affiliated with Runway.
+        </li>
+        <li>
+          <strong><a href="https://androidmakers.droidcon.com/2026/keegan-rush" rel="noopener">Future-proofing your Android release process</a>.</strong> My droidcon talk about what goes wrong when releases break down, and the practices that make them more
+          dependable.
+        </li>
+        <li>
+          <strong><a href="https://www.kodeco.com/books/ios-app-distribution-best-practices/v1.0" rel="noopener"><cite>iOS App Distribution &amp; Best Practices</cite></a>.</strong> I co-authored this book on signing, testing and distributing iOS apps for raywenderlich.com, now Kodeco.
+        </li>
+        <li>
+          <strong>My own apps.</strong> I still build and ship my own iOS apps, like Retro Keypad, a classic
+          multi-tap T9 keyboard for iPhone, and Rune Writer, which turns ordinary text into runes.
+        </li>
+      </ul>
+      <p><a href="/portfolio/">Older projects</a> · <a href="/resume/">Résumé</a></p>
+    </section>
+
+    <section id="about" aria-labelledby="about-me">
+      <h2 id="about-me">A bit about me</h2>
+      <p>
+        I grew up in Johannesburg and now live in Poznań, Poland, so I work with teams remotely from the EU, on
+        Central European Time.
+      </p>
+      <p>
+        This site started in 2016 as {site.blogTitle}, a blog about iOS and software practice. The writing is
+        still here. I've changed a fair bit since.
+      </p>
+    </section>
+
+    <section id="contact" aria-labelledby="lets-talk">
+      <h2 id="lets-talk">Let's talk</h2>
+      <p>
+        Tell me what's making releases harder than they need to be. If you're not sure where to start, we can
+        figure it out on a free intro call: email me a line or two about your app and we'll find a time. If you'd
+        rather begin with something concrete, ask about a release audit.
+      </p>
+      <ContactLinks />
+      <p class="contact-address">Or write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    </section>
+
+    <section aria-labelledby="writing">
+      <h2 id="writing">Writing</h2>
+      <ul class="latest-posts">
+        {latestPosts.map((post) => (
+          <li>
+            <a href={postPath(post)}>{post.data.title}</a>
+            <PostMeta date={post.data.date} minutes={readingMinutes(post)} />
+          </li>
+        ))}
+      </ul>
+      <p><a href="/blog/">All posts from {site.blogTitle} →</a></p>
+    </section>
+  </div>
+</BaseLayout>

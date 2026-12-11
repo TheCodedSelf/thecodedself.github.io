@@ -1,0 +1,32 @@
+---
+// One page of the writing archive: The Coded Self's posts, newest first, with links between pages.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BookBanner from "./BookBanner.astro";
+import PostSummary from "./PostSummary.astro";
+import { blogPagePath, type Post } from "../lib/posts";
+import { site } from "../site";
+
+interface Props {
+  posts: Post[];
+  pageNumber: number;
+  pageCount: number;
+}
+const { posts, pageNumber, pageCount } = Astro.props;
+const isFirstPage = pageNumber === 1;
+---
+<BaseLayout title={isFirstPage ? "Writing" : `Writing, page ${pageNumber}`}>
+  {isFirstPage ? (
+    <header class="archive-intro">
+      <h1>Writing</h1>
+      <p>Posts from {site.blogTitle}, my blog about iOS, Swift and software practice.</p>
+    </header>
+  ) : (
+    <h1 class="section-heading">Posts, page {pageNumber} of {pageCount}</h1>
+  )}
+  {posts.map((post) => <PostSummary post={post} />)}
+  <nav class="pagination" aria-label="Post pages">
+    {pageNumber > 1 && <a href={blogPagePath(pageNumber - 1)} rel="prev">← Newer posts</a>}
+    {pageNumber < pageCount && <a href={blogPagePath(pageNumber + 1)} rel="next">Older posts →</a>}
+  </nav>
+  {isFirstPage && <BookBanner />}
+</BaseLayout>

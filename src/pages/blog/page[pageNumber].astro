@@ -1,0 +1,17 @@
+---
+// Older pages of the writing archive at /blog/page2/, /blog/page3/…
+import type { GetStaticPaths } from "astro";
+import BlogPage from "../../components/BlogPage.astro";
+import { chunkIntoBlogPages, getPostsNewestFirst } from "../../lib/posts";
+
+export const getStaticPaths = (async () => {
+  const pages = chunkIntoBlogPages(await getPostsNewestFirst());
+  return pages.slice(1).map((posts, index) => ({
+    params: { pageNumber: String(index + 2) },
+    props: { posts, pageNumber: index + 2, pageCount: pages.length },
+  }));
+}) satisfies GetStaticPaths;
+
+const { posts, pageNumber, pageCount } = Astro.props;
+---
+<BlogPage posts={posts} pageNumber={pageNumber} pageCount={pageCount} />

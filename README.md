@@ -1,6 +1,12 @@
 # The Coded Self
 
-Keegan Rush's blog at https://www.thecodedself.com, built with [Astro](https://astro.build).
+Keegan Rush's personal site at https://www.thecodedself.com, built with [Astro](https://astro.build). The home page introduces Keegan and his mobile release consulting; the original blog, The Coded Self, lives on as the writing archive at `/blog/`.
+
+## Where things live
+
+- Home page copy: `src/pages/index.astro`. The two contact buttons: `src/components/ContactLinks.astro`.
+- Writing archive: `/blog/`, `/blog/page2/`…; posts keep their original URLs.
+- Old paths that moved (`/about/`, `/work-with-me/`, `/page2/`…) redirect via `redirects` in `astro.config.mjs`.
 
 ## Run locally
 
@@ -25,7 +31,7 @@ slug: "some-title"
 
 ## Check before publishing
 
-- `npm run build && npm run verify-urls`: confirms every URL the old Jekyll site published (`scripts/legacy-urls.txt`) still exists and internal links resolve.
+- `npm run build && npm run verify-urls`: confirms every URL the old Jekyll site published (`scripts/legacy-urls.txt`) still exists as a page or redirect, the current archive pages exist, and internal links (including redirect targets) resolve.
 - `npm run check`: type-checks the site.
 
 ## Deploy
@@ -34,4 +40,4 @@ Pushing to `master` builds and deploys through GitHub Actions (`.github/workflow
 
 ## Settings
 
-Site title, navigation, social links and the GA4 measurement ID live in `src/site.ts`.
+Site name, blog name, contact address, navigation, social links and the GA4 measurement ID live in `src/site.ts`.
