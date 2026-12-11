@@ -1,29 +1,39 @@
 ---
-// One job in the Experience page's work history: a collapsed header (who, role, when, where) that opens to the details.
-interface Props {
+// One job in the Experience page's work history: a header (who, role, when, where) and the details.
+// Past jobs are accordion items that open to their details; the current job stands apart, always open and marked Current.
+interface CommonProps {
   company: string;
   role: string;
-  dates: string;
   location: string;
   /** Path to a company logo; the logo is decorative because the company name sits beside it. */
   logo?: string;
   /** A photo (Keegan himself, for independent work) is shown round and edge to edge, not boxed like a company logo. */
   logoIsPhoto?: boolean;
 }
-const { company, role, dates, location, logo, logoIsPhoto = false } = Astro.props;
+
+/** A job is either a past one with its dates, or the current one, which shows "Current" in place of any dates. */
+type Props = CommonProps & ({ dates: string; current?: never } | { current: true; dates?: never });
+
+const { company, role, dates, current = false, location, logo, logoIsPhoto = false } = Astro.props;
+
+// The current job isn't part of the accordion, so it is a plain block that is always open.
+const Entry = current ? "div" : "details";
+const Header = current ? "div" : "summary";
 ---
-<details class="accordion-item work-entry">
-  <summary>
+<Entry class:list={["work-entry", current ? "work-entry-current" : "accordion-item"]}>
+  <Header>
     <span class="resume-entry">
       {logo && <img class:list={["resume-logo", { "resume-logo-photo": logoIsPhoto }]} src={logo} alt="" width="64" height="64" loading="lazy" />}
       <span>
         <h3>{company}</h3>
-        <span class="resume-role">{role} ({dates})</span>
+        <span class="resume-role">
+          {role} {current ? <span class="work-current-badge">Current</span> : `(${dates})`}
+        </span>
         <span class="resume-location">{location}</span>
       </span>
     </span>
-  </summary>
-  <div class="accordion-body">
+  </Header>
+  <div class={current ? "work-entry-body" : "accordion-body"}>
     <slot />
   </div>
-</details>
+</Entry>

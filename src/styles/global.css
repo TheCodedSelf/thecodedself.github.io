@@ -912,6 +912,34 @@ h3 {
   display: block;
 }
 
+/* The current job stands apart from past ones: always open, tinted, and marked Current instead of dates. */
+.work-entry-current {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.work-entry-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* A filled pill in the accent colour, so it reads as status at a glance; the word itself carries the meaning. */
+.work-current-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+
 /* On phones the preview gets its own line under the group name, so more than one skill shows. */
 @media (max-width: 34rem) {
   .skill-group summary {
