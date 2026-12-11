@@ -12,3 +12,4 @@
 - 2026-12-11: The site shows "Keegan Rush" as its name; "The Coded Self" stays as the blog's name and the RSS feed title so subscribers see no change.
 - 2026-12-11: Home copy draws on the approved wording in the `mobile-release-consulting` positioning brief (Runway line, droidcon talk, audit, handover finish line). Contact uses email links only until booking and enquiry destinations are decided.
 - 2026-12-11: Added `/mobile-releases/` with the full release offer (glance, situations, deliverables, engagement, audit, FAQ) and smaller pages for the three secondary services; the home page now summarizes and links to them, per owner feedback that it was getting busy. Services are defined once in `src/site.ts`.
+- 2026-12-11: Recorded the owner's open decisions (contact, audit, proof links, old pages, copy review) in `TODO.md` so they're tracked in one place.
