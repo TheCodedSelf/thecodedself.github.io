@@ -551,11 +551,23 @@ h3 {
   margin-block: 1rem;
 }
 
+/* A fixed 4:3 crop cut portrait screenshots and wide logos down to their middles; show each image whole. */
 .gallery img {
   margin: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+  max-height: 26rem;
+  object-fit: contain;
+}
+
+/* Wide wordmarks sit on white so dark lettering stays readable in dark mode. */
+.portfolio-logo {
+  display: block;
+  max-width: 20rem;
+  margin-block: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-radius: 6px;
 }
 
 .link-list {

@@ -1,8 +1,8 @@
 // Site-wide identity, navigation and analytics settings shared by every page and feed.
 
 export const site = {
-  // The name readers see in the header and page titles.
-  title: "Keegan Rush",
+  // The website's name, shown in the header and page titles. Keegan's own name is the home page's title.
+  title: "The Coded Self",
   // The blog's original name, kept for the writing archive and its RSS feed so subscribers see no change.
   blogTitle: "The Coded Self",
   url: "https://www.thecodedself.com",
