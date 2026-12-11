@@ -129,10 +129,19 @@ const collapsedPreviewCount = 4;
 
     <h2>Work History</h2>
     <WorkHistoryEntry company="Independent" role="Freelance engineer and consultant" current location="Poznań, Poland · Remote" logo={site.author.avatar} logoIsPhoto>
+      <!-- What Keegan is doing now, set apart from the longer freelance history below it. -->
+      <div class="work-focus">
+        <p class="work-focus-label">Focus</p>
+        <p class="work-focus-title">Mobile release engineering</p>
+        <p>
+          Helping mobile teams make iOS, Android and other app releases easier to run, easier to see and easier to
+          hand over, from release process and CI/CD to store submissions and rollouts.
+        </p>
+        <p class="work-focus-link"><a href="/mobile-releases/">How I help teams with releases</a></p>
+      </div>
       <p>
-        I've freelanced on and off for years, alongside full-time roles: iOS apps, backend work and other tech for
-        clients, from roadmaps and consulting through to shipping. These days that includes helping mobile teams
-        make <a href="/mobile-releases/">releases</a> easier to run, easier to see and easier to hand over.
+        I've also freelanced on and off for years, alongside full-time roles: iOS apps, backend work and other tech
+        for clients, from roadmaps and consulting through to shipping.
       </p>
       <p>
         One long-running client is <a href="https://apps.apple.com/us/app/poetics/id543995959" rel="noopener">Poetics</a>,

@@ -2,7 +2,8 @@
 
 ## Go live
 - [ ] Review the site locally (`npm install && npm run dev`) in light and dark, at phone width: `/`, `/mobile-releases/`, `/ready-to-ship/`, `/apple-app-rescue/`, `/software-projects/`, `/blog/`, a post with code, Experience and Portfolio.
-- [ ] Send Claude your GA4 measurement ID (`G-…`) from Google Analytics → Admin → Data streams. It goes in `googleAnalyticsId` in `src/site.ts`; nothing is tracked until it's set.
+- [x] GA4 measurement ID sent (`G-LFH9L26K6K`, set in `src/site.ts`). Tracking starts once the site is deployed.
+- [ ] Decide on cookie consent for GA4. Right now the tag loads and sets cookies for every visitor, with no banner. For EU visitors that generally needs consent first. Options: a small consent banner with Google Consent Mode (analytics off until someone accepts), or a cookieless analytics tool instead of GA4.
 - [ ] Cutover: merge `astro-migration` into `master` and push, then in GitHub go to Settings → Pages → Source and choose **GitHub Actions**. Confirm the "Deploy to GitHub Pages" run passes and https://www.thecodedself.com loads.
   - Rollback: set Pages → Source back to "Deploy from a branch" (`master`) and revert the merge commit.
 

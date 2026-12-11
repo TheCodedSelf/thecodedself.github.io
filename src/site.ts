@@ -34,8 +34,8 @@ export const site = {
   },
   // Candidate consulting address for the draft; the final public address is still the owner's decision.
   contactEmail: "thecodedself@gmail.com",
-  // GA4 measurement ID ("G-…"). Analytics stays off until this is set.
-  googleAnalyticsId: "",
+  // GA4 measurement ID ("G-…"). Analytics stays off while this is empty.
+  googleAnalyticsId: "G-LFH9L26K6K",
   postsPerPage: 5,
   wordsPerMinute: 170,
 } as const;

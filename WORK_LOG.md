@@ -31,3 +31,5 @@
 - 2026-12-11: Portfolio's book entry shows its cover (cropped from the existing promo banner) so it no longer reads as a text-only section that's easy to skip.
 - 2026-12-11: Portfolio titles now link to each project's main home (App Store, GitHub, the book, the tutorial index), per owner direction; one-link lists that repeated the title were removed and secondary links kept.
 - 2026-12-11: Experience: the Independent stint now sits apart from past jobs, as an always-open tinted card marked Current in place of dates, per owner request, so the current role stands out from the accordion of past ones.
+- 2026-12-11: Experience's Current card opens with a "Focus: Mobile release engineering" panel, per owner request, so what Keegan does now stands out from the broader freelance history.
+- 2026-12-11: GA4 turned on with the owner's measurement ID (`G-LFH9L26K6K`); cookie consent is logged as an open decision in `TODO.md`.
