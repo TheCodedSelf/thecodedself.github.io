@@ -7,7 +7,7 @@ export const site = {
   blogTitle: "The Coded Self",
   url: "https://www.thecodedself.com",
   description:
-    "Keegan Rush helps mobile teams make iOS and Android releases easier to run, easier to see and easier to hand over. Fractional release management and hands-on consulting, based in the EU.",
+    "Keegan Rush helps mobile teams make iOS, Android and other app releases easier to run, easier to see and easier to hand over. Fractional release management and hands-on consulting, based in the EU.",
   author: {
     name: "Keegan Rush",
     avatar: "/assets/images/Keegan Rush Software Developer.png",
@@ -47,7 +47,7 @@ export interface Service {
 export const leadService: Service = {
   title: "Mobile release management",
   href: "/mobile-releases/",
-  summary: "Make iOS and Android releases easier to run, easier to see and easier to hand over.",
+  summary: "Make iOS, Android and other app releases easier to run, easier to see and easier to hand over.",
   enquirySubject: "Release audit",
 };
 
