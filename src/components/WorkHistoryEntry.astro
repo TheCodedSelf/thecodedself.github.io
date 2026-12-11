@@ -7,13 +7,15 @@ interface Props {
   location: string;
   /** Path to a company logo; the logo is decorative because the company name sits beside it. */
   logo?: string;
+  /** A photo (Keegan himself, for independent work) is shown round and edge to edge, not boxed like a company logo. */
+  logoIsPhoto?: boolean;
 }
-const { company, role, dates, location, logo } = Astro.props;
+const { company, role, dates, location, logo, logoIsPhoto = false } = Astro.props;
 ---
 <details class="accordion-item work-entry">
   <summary>
     <span class="resume-entry">
-      {logo && <img class="resume-logo" src={logo} alt="" width="64" height="64" loading="lazy" />}
+      {logo && <img class:list={["resume-logo", { "resume-logo-photo": logoIsPhoto }]} src={logo} alt="" width="64" height="64" loading="lazy" />}
       <span>
         <h3>{company}</h3>
         <span class="resume-role">{role} ({dates})</span>

@@ -920,6 +920,15 @@ h3 {
   }
 }
 
+/* Doubled class to outrank .prose img, whose 6px corners otherwise kept the photo square. */
+.resume-logo.resume-logo-photo {
+  padding: 0;
+  background: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+}
+
 .resume-role {
   font-weight: 600;
 }

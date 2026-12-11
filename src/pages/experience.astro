@@ -3,6 +3,7 @@
 // Skills and jobs are accordions so the page stays short; see the script below for how they open.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WorkHistoryEntry from "../components/WorkHistoryEntry.astro";
+import { site } from "../site";
 
 /** How well Keegan knows a skill, shown as filled dots: 1 (some exposure) to 5 (expert). */
 type SkillLevel = 1 | 2 | 3 | 4 | 5;
@@ -128,7 +129,7 @@ const collapsedPreviewCount = 4;
 
     <h2>Work History</h2>
     <div class="accordion work-history" data-accordion>
-      <WorkHistoryEntry company="Independent" role="Freelance engineer and consultant" dates="On and off since 2018" location="Poznań, Poland · Remote">
+      <WorkHistoryEntry company="Independent" role="Freelance engineer and consultant" dates="On and off since 2018" location="Poznań, Poland · Remote" logo={site.author.avatar} logoIsPhoto>
         <p>
           I've freelanced on and off for years, alongside full-time roles: iOS apps, backend work and other tech for
           clients, from roadmaps and consulting through to shipping. These days that includes helping mobile teams
@@ -141,7 +142,7 @@ const collapsedPreviewCount = 4;
         </p>
       </WorkHistoryEntry>
 
-      <WorkHistoryEntry company="Runway" role="Software Engineer, Tech Lead" dates="Dec 2022 - June 2026" location="New York, USA · Remote">
+      <WorkHistoryEntry company="Runway" role="Software Engineer, Tech Lead" dates="Dec 2022 - June 2026" location="New York, USA · Remote" logo="/assets/images/Resume/RunwayIcon.png">
         <p>
           Full-stack Go and React engineer and tech lead at <a href="https://runway.team/" rel="noopener">Runway</a>,
           streamlining mobile app releases for some of the most recognized mobile app teams in the world. I worked
@@ -165,7 +166,7 @@ const collapsedPreviewCount = 4;
         </p>
       </WorkHistoryEntry>
 
-      <WorkHistoryEntry company="raywenderlich.com, now Kodeco" role="Author, iOS Team" dates="Feb 2018 - Dec 2022" location="Remote">
+      <WorkHistoryEntry company="raywenderlich.com, now Kodeco" role="Author, iOS Team" dates="Feb 2018 - Dec 2022" location="Remote" logo="/assets/images/Resume/KodecoIcon.png">
         <p>
           I wrote tutorials for the most popular iOS tutorial site on the internet,
           including <em>Enum-Driven TableView Development</em>, and co-authored the
@@ -188,7 +189,7 @@ const collapsedPreviewCount = 4;
         </p>
       </WorkHistoryEntry>
 
-      <WorkHistoryEntry company="Seecrypt" role="Mobile Software Developer" dates="Dec 2014 - Mar 2016" location="Centurion, South Africa" logo="/assets/images/Resume/SeecryptLogo.png">
+      <WorkHistoryEntry company="Seecrypt" role="Mobile Software Developer" dates="Dec 2014 - Mar 2016" location="Centurion, South Africa" logo="/assets/images/Resume/SeecryptIcon.png">
         <p>Developed secure messaging and calling applications for iOS (Objective-C), Mac (Swift), and Windows Phone (C#).</p>
         <p>
           I initially joined the Windows Phone team. While at Seecrypt, I learned Objective-C, Swift, and iOS
@@ -200,7 +201,7 @@ const collapsedPreviewCount = 4;
         </p>
       </WorkHistoryEntry>
 
-      <WorkHistoryEntry company="K2" role="Software Engineer" dates="Aug 2013 - July 2014" location="Johannesburg, South Africa" logo="/assets/images/Resume/K2Logo.png">
+      <WorkHistoryEntry company="K2" role="Software Engineer" dates="Aug 2013 - July 2014" location="Johannesburg, South Africa" logo="/assets/images/Resume/K2Icon.png">
         <p>
           I joined K2 while studying for my degree where I converted a Windows Forms app to a more modern Silverlight
           application in C#. Focusing on UI and user experience tasks gave me keen attention to detail while I also
