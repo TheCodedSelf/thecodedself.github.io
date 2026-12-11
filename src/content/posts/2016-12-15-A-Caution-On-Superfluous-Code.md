@@ -103,4 +103,4 @@ More code means more complexity. More complexity means a heightened possibility 
 
 
 ## P.S.
-Thank you for listening to my ramblings on my first ever blog post. Please leave a comment or send me a mail at thecodedself@gmail.com with any feedback you have!
+Thank you for listening to my ramblings on my first ever blog post. Please send me a mail at thecodedself@gmail.com with any feedback you have!

@@ -148,4 +148,4 @@ The system should be only as complex as it needs to be to solve the problem at h
 
 # Please share your thoughts
 
-Do you have any horror stories from failed projects? Do you have any thoughts to share on this advice, or some of your own? Please leave it in the comments below!
+Do you have any horror stories from failed projects? Do you have any thoughts to share on this advice, or some of your own? Please [send me an email](mailto:keeganrush@gmail.com)!

@@ -124,6 +124,6 @@ I hope this post has been useful to you! You might already know to flip the `tra
 
 <aside class="notice">
 
-Thanks for taking the time to read this. If you enjoyed it, please share it with your friends. I'd also love to hear your suggestions in the comments below. 
+Thanks for taking the time to read this. If you enjoyed it, please share it with your friends. I'd also love to hear your suggestions, so [drop me an email](mailto:keeganrush@gmail.com). 
 
 </aside>

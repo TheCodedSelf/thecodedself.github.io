@@ -93,6 +93,6 @@ A button that fully matches the system's action button. Here's all of the code t
 
 <aside class="notice">
 
-I hope that this post has been useful to you, and that you've enjoyed this small foray into macOS development. Are you an iOS developer that's been playing around with macOS? I'd love to hear about your journey in the comments below.
+I hope that this post has been useful to you, and that you've enjoyed this small foray into macOS development. Are you an iOS developer that's been playing around with macOS? I'd love to hear about your journey, so [drop me an email](mailto:keeganrush@gmail.com).
 
 </aside>

@@ -388,4 +388,4 @@ This does a lot to simplify the setup of tests. Combined with the `-Verifying` a
 
 What do you think of this approach? It's definitely a work in progress, but I've found it to be useful in my tests. I don't put everything into a protocol, but rather just the repetitive boilerplate, or repeated code that deserves a higher level of abstraction.
 
-Do you have something to share? Please leave it in the comments below!
+Do you have something to share? Please [send me an email](mailto:keeganrush@gmail.com)!
