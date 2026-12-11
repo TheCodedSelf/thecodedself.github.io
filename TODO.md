@@ -16,7 +16,6 @@
 
 ### Home page
 - [ ] Keep or replace the photo (it's the old one).
-- [ ] Keep "Mobile releases" in the header navigation, or go back to Writing · Portfolio · Experience.
 
 ### Proof and links
 - [ ] Confirm the store name "Retro Keypad: T9 Keyboard" (vs "Retro T9 Keyboard") and send App Store links for it and Rune Writer if they're live.

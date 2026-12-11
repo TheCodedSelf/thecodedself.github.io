@@ -1,12 +1,34 @@
 ---
 // Site title and primary navigation, marking the section the reader is in.
-import { navigation, site } from "../site";
+// "Work with me" lists every service, with the lead offer accented because it's where Keegan most wants to send people.
+import { leadService, navigation, otherServices, site } from "../site";
 const currentPath = Astro.url.pathname;
+const services = [leadService, ...otherServices];
+const isOnServicePage = services.some((service) => service.href === currentPath);
 ---
 <header class="site-header">
   <a class="site-title" href="/">{site.title}</a>
   <nav aria-label="Main">
     <ul>
+      <li class="nav-menu" data-nav-menu>
+        <button type="button" class:list={["nav-menu-button", { current: isOnServicePage }]} aria-expanded="false" aria-controls="work-with-me-menu">
+          Work with me
+        </button>
+        <ul class="nav-submenu" id="work-with-me-menu">
+          {services.map((service) => (
+            <li>
+              <a
+                href={service.href}
+                class:list={{ "nav-lead-service": service === leadService }}
+                aria-current={currentPath === service.href ? "page" : undefined}
+              >
+                <span class="nav-service-title">{service.title}</span>
+                {service === leadService && <span class="nav-service-summary">{service.summary}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
       {navigation.map((link) => (
         <li>
           <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>{link.title}</a>
@@ -15,3 +37,24 @@ const currentPath = Astro.url.pathname;
     </ul>
   </nav>
 </header>
+
+<script>
+  // The button opens the menu for click, tap and keyboard; CSS opens it on hover for mouse users.
+  // Escape, a click elsewhere or tabbing out closes it.
+  for (const menu of document.querySelectorAll<HTMLElement>("[data-nav-menu]")) {
+    const button = menu.querySelector<HTMLButtonElement>(".nav-menu-button")!;
+    const setExpanded = (isExpanded: boolean) => button.setAttribute("aria-expanded", String(isExpanded));
+    button.addEventListener("click", () => setExpanded(button.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      setExpanded(false);
+      button.focus();
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (!menu.contains(event.relatedTarget as Node | null)) setExpanded(false);
+    });
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target as Node)) setExpanded(false);
+    });
+  }
+</script>

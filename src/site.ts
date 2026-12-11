@@ -27,8 +27,8 @@ export interface NavigationLink {
   href: string;
 }
 
+// Services come first in the header, under "Work with me" (see SiteHeader); these are the plain links after it.
 export const navigation: NavigationLink[] = [
-  { title: "Mobile releases", href: "/mobile-releases/" },
   { title: "Writing", href: "/blog/" },
   { title: "Portfolio", href: "/portfolio/" },
   { title: "Experience", href: "/experience/" },
