@@ -584,6 +584,18 @@ h3 {
   font-size: 1.5rem;
 }
 
+/* Linked titles read as headings first; the accent underline is the non-color cue that they open the project. */
+.prose h2 a {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.prose h2 a:hover {
+  color: var(--accent);
+}
+
 .prose h3,
 .prose h4,
 .prose h5 {
