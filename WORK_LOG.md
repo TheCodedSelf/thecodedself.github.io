@@ -26,3 +26,4 @@
 - 2026-12-11: The header's "Mobile releases" link became a "Work with me" menu listing every service, with mobile release management accented and summarized, per owner direction to steer visitors there. It opens on hover for mouse users and on click, tap or keyboard; Escape or clicking away closes it.
 - 2026-12-11: Work history logos: K2 and Seecrypt are cropped to their icons (the wide wordmarks shrank or squashed in the square slot), Kodeco and Runway use their app icons, and Independent shows the owner's photo, round.
 - 2026-12-11: Entelect's work history logo is cropped to its swirl icon so it no longer looks small beside the others.
+- 2026-12-11: New site photo, the owner speaking at Android Makers by droidcon, cropped to head and shoulders; used on the home page and the Independent work history entry. The uncropped original stays out of git.

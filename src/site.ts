@@ -10,7 +10,8 @@ export const site = {
     "Keegan Rush helps mobile teams make iOS, Android and other app releases easier to run, easier to see and easier to hand over. Fractional release management and hands-on consulting, based in the EU.",
   author: {
     name: "Keegan Rush",
-    avatar: "/assets/images/Keegan Rush Software Developer.png",
+    // Speaking at Android Makers by droidcon (photo: Soriya Thach), cropped to head and shoulders.
+    avatar: "/assets/images/keegan-rush.jpg",
     location: "Poznań, Poland",
   },
   // Candidate consulting address for the draft; the final public address is still the owner's decision.
