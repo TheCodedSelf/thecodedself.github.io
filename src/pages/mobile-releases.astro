@@ -1,0 +1,171 @@
+---
+// The lead offer in full: fractional mobile release management for iOS, Android, Mac and other platforms, to any store.
+// Wording follows the approved positioning brief in the separate mobile-release-consulting repo.
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { faqPageNode, type FrequentQuestion } from "../lib/structuredData";
+import { leadService } from "../site";
+
+// Shown in "Common questions" and published as FAQ structured data, so search engines read the same answers.
+const questions: FrequentQuestion[] = [
+  {
+    question: "Do we need to switch tools?",
+    answerHtml: "No. I start with your existing CI, app store accounts and team tools. If there's a gap, we'll decide together how best to fill it.",
+  },
+  {
+    question: "Can you help with our first release or a rejection?",
+    answerHtml: `Yes. I can help with store readiness, submission and review issues, and set up the steps you'll reuse for future releases. See <a href="/ready-to-ship/">getting an app ready to ship</a>.`,
+  },
+  {
+    question: "Which platforms and app stores do you work with?",
+    answerHtml: "All of them. I've shipped iOS, Android and Mac apps to the App Store, Google Play and other Android stores like Huawei AppGallery, Samsung Galaxy Store, Amazon Appstore and Vivo. Release management is a global problem, wherever your users are. We can focus on one platform or store, or set up a shared release process across all of them.",
+  },
+  {
+    question: "Do we have to keep you on after handover?",
+    answerHtml: "No. I'll help your team run the next release and leave a runbook you can maintain. Follow-up support is optional.",
+  },
+];
+---
+<ServiceLayout
+  service={leadService}
+  structuredData={[faqPageNode(leadService.href, questions)]}
+  lede="I help mobile teams make releases easier to run, easier to see and easier to hand over. I'll get hands-on and help run your releases while we fix the process, and the finish line is your team running the next one without me."
+  enquiryLabel="Ask about a release audit"
+  contactPrompt="Tell me what's making releases harder than they need to be."
+>
+  <section aria-labelledby="at-a-glance">
+    <h2 id="at-a-glance">At a glance</h2>
+    <dl class="glance">
+      <dt>Who it's for</dt>
+      <dd>Teams shipping iOS, Android, Mac or other platforms, to any store, whether that's one app with a painful release, or several apps across an agency, white-label portfolio or growing business.</dd>
+      <dt>What you get</dt>
+      <dd>Automation for the repeatable work, one place to see release status, and a runbook your team can run.</dd>
+      <dt>How it starts</dt>
+      <dd>A free intro call, or a standalone release audit if you want a plan first.</dd>
+      <dt>Your tools</dt>
+      <dd>I start with your existing CI, store accounts and team tools.</dd>
+      <dt>Who you work with</dt>
+      <dd>Me, directly. I'm based in the EU, on Central European Time.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="why-it-matters">
+    <h2 id="why-it-matters">Why releases deserve attention</h2>
+    <p>
+      Mobile release management is the work of getting an app update from a finished build into your users'
+      hands. Building an app and shipping it are different problems: a release has to get through signing,
+      testing, store review and a rollout you can pause but not simply undo, and your users update when they get
+      around to it.
+    </p>
+    <p>
+      When that path depends on manual steps and one person's memory, releases get slow and stressful, and the
+      usual reaction is to ship less often. The answer isn't fewer releases. It's a process that's repeatable,
+      visible and owned by the whole team.
+    </p>
+  </section>
+
+  <section aria-labelledby="is-this-for-you">
+    <h2 id="is-this-for-you">Is this for you?</h2>
+    <h3>You ship one app and want to move faster</h3>
+    <ul class="situations">
+      <li>Only one person knows how to ship, and nobody likes it when they're on holiday.</li>
+      <li>QA isn't sure which build they're meant to test.</li>
+      <li>Every release, someone asks in Slack whether the build is ready.</li>
+      <li>Store review throws a spanner in the works and the release plan falls apart.</li>
+      <li>Getting one release out takes so long that you ship less often than you'd like, and a hotfix is harder than it should be.</li>
+    </ul>
+    <h3>You ship several apps and keep repeating the work</h3>
+    <ul class="situations">
+      <li>Client or white-label apps each have their own accounts, sign-offs and timelines.</li>
+      <li>Every new app adds another round of the same checks and status updates.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="what-you-get">
+    <h2 id="what-you-get">What you get</h2>
+    <dl class="offer">
+      <dt>Less manual release work</dt>
+      <dd>
+        I start by tracing how a release actually happens today, then automate what makes sense for your team:
+        builds, signing, checks, distribution, store uploads and handoffs. I can help with TestFlight, Play testing
+        tracks and other Android stores, store readiness, submissions and rejections, and build custom integrations where your tools don't
+        connect. Decisions and approvals stay with people where judgment matters.
+      </dd>
+      <dt>One place to see what's happening</dt>
+      <dd>
+        Engineering, QA and product get the same answer about which build is going out, what passed, what's
+        blocked and who needs to act. That might be a dashboard, or a view in a tool you already have. You're not
+        buying another product.
+      </dd>
+      <dt>A team that can run it</dt>
+      <dd>
+        I document the workflow and its exceptions, including what to watch during a rollout, when to pause it and
+        how to get a hotfix out. We run a real release together, and you keep the access, configuration and a
+        runbook your team can maintain. The process shouldn't live in my head.
+      </dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="engagement">
+    <h2 id="engagement">How an engagement runs</h2>
+    <ol class="steps">
+      <li>
+        <strong>A free intro call.</strong> We talk about your apps, your team and what's getting in the way. If I'm
+        not the right fit, I'll say so.
+      </li>
+      <li>
+        <strong>Walk through a real release.</strong> We map the tools, owners, approvals and handoffs, and note how
+        much hands-on time a release takes, how quickly you can get a hotfix out and how often people chase status.
+      </li>
+      <li>
+        <strong>Improve the workflow together.</strong> We fix the biggest bottlenecks first, automate the
+        repeatable steps and make status easy to find.
+      </li>
+      <li>
+        <strong>Your team runs the next release.</strong> I'm there as backup. Follow-up support is available if you
+        want it, not something you need to keep shipping.
+      </li>
+    </ol>
+  </section>
+
+  <section id="audit" aria-labelledby="release-audit">
+    <h2 id="release-audit">Start with a release audit</h2>
+    <p>
+      If you'd like to know what to fix before committing to anything bigger, start with a standalone, paid
+      release audit. I'll walk through how you ship today, from build and testing to store review and rollout.
+    </p>
+    <p>
+      You get a map of the current process and a prioritized plan: what to fix first, what's worth automating and
+      how to make release status visible. Take the plan and run with it, or bring me in to help.
+    </p>
+  </section>
+
+  <section aria-labelledby="why-me">
+    <h2 id="why-me">Why work with me</h2>
+    <ul class="proof">
+      <li>
+        <strong><a href="https://runway.team/" rel="noopener">Runway</a>.</strong> At Runway, I helped build a
+        platform that automates mobile releases and brings release status together across the tools teams already
+        use. That work gave me a view into how different teams ship and where their processes get stuck.
+      </li>
+      <li>
+        <strong><a href="https://youtu.be/OVJlaVmSm9A" rel="noopener">Future-proofing your Android release process</a>.</strong> My droidcon talk about what goes wrong when releases break down, and the practices that make them more dependable.
+      </li>
+      <li>
+        <strong><a href="https://www.kodeco.com/books/ios-app-distribution-best-practices/v1.0" rel="noopener"><cite>iOS App Distribution &amp; Best Practices</cite></a>.</strong> I co-authored this book on signing, testing and distributing iOS apps for raywenderlich.com, now Kodeco.
+      </li>
+      <li><strong>Since 2015.</strong> I've been building and shipping apps for over a decade, and I still ship my own.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="questions">
+    <h2 id="questions">Common questions</h2>
+    <div class="faq">
+      {questions.map(({ question, answerHtml }) => (
+        <details>
+          <summary>{question}</summary>
+          <p set:html={answerHtml} />
+        </details>
+      ))}
+    </div>
+  </section>
+</ServiceLayout>

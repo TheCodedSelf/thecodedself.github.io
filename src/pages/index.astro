@@ -1,0 +1,131 @@
+---
+// Home page: who Keegan is, what he can be hired for, what working with him is like, and how to get in touch.
+// Each service is summarized here and explained on its own page; the writing archive is secondary (/blog/).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import PostMeta from "../components/PostMeta.astro";
+import { getPostsNewestFirst, postPath, readingMinutes } from "../lib/posts";
+import { leadService, otherServices, site } from "../site";
+
+const latestPosts = (await getPostsNewestFirst()).slice(0, 3);
+---
+<BaseLayout title="Keegan Rush" documentTitle="Keegan Rush – Fractional mobile release manager">
+  <div class="sections">
+    <section class="home-hero" aria-labelledby="hello">
+      <img src={site.author.avatar} alt="Keegan Rush" width="112" height="121" />
+      <h1 id="hello">Hi, I'm Keegan Rush.</h1>
+      <p class="lede">
+        I help mobile teams make releases easier to run, easier to see and easier to hand over.
+      </p>
+      <p>
+        I've been building and shipping apps since 2015. I helped build mobile release tooling at Runway, which
+        showed me how many different ways teams ship. Now I work directly with teams as
+        an EU-based fractional release manager or hands-on consultant: one accountable person, a clear job,
+        and a release process your team owns when I'm done.
+      </p>
+      <p class="contact-links">
+        <a class="button button-primary" href={leadService.href}>How I help with mobile releases</a>
+        <a class="button" href="#contact">Get in touch</a>
+      </p>
+    </section>
+
+    <section id="work-with-me" aria-labelledby="releases">
+      <h2 id="releases">Mobile releases your team can run without me</h2>
+      <p>
+        Most release pain isn't a code problem. It's a build only one person knows how to produce, a checklist
+        that lives in someone's head, and a thread asking whether the build is ready yet. I fix that alongside
+        your team:
+      </p>
+      <ul class="situations">
+        <li><strong>Automate the repeatable work:</strong> builds, signing, checks, distribution and store uploads.</li>
+        <li><strong>Make release status visible:</strong> one place to see what's going out, what's blocked and who needs to act.</li>
+        <li><strong>Leave your team equipped to run it:</strong> a runbook, a real release together, and me as backup.</li>
+      </ul>
+      <p>
+        It works just as well for one app with a painful release process as it does for agencies, white-label
+        teams and businesses looking after several apps.
+      </p>
+      <p class="contact-links">
+        <a class="button button-primary" href={leadService.href}>See how release management works</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="other-help">
+      <h2 id="other-help">Other ways I can help</h2>
+      <ul class="service-list">
+        {otherServices.map((service) => (
+          <li><a href={service.href}>{service.title}</a> <span>{service.summary}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="how-i-work">
+      <h2 id="how-i-work">What it's like to work with me</h2>
+      <ul class="principles">
+        <li><strong>You work with me directly.</strong> No account manager, no handoff to someone you haven't met.</li>
+        <li><strong>I look before I fix.</strong> I start with how your team actually works, not how a tool says it should.</li>
+        <li><strong>We agree before I build.</strong> We settle what's worth fixing first, and I'll tell you what I'd leave alone and why.</li>
+        <li><strong>I'll be straight with you.</strong> If something deserves another look, I'll say so. I'm clear about what's done and what still needs checking, and I own my mistakes.</li>
+        <li><strong>Simple beats clever.</strong> I'd rather make a small change that works than start an ambitious rebuild.</li>
+        <li><strong>Someone on your team can take over.</strong> Documentation and a real release together are part of the job, not an extra.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="background">
+      <h2 id="background">Background</h2>
+      <ul class="proof">
+        <li>
+          <strong><a href="https://runway.team/" rel="noopener">Runway</a>.</strong> For three and a half years I was
+          an engineer and tech lead there, helping build a platform that automates mobile releases and brings
+          release status together across the tools teams already use.
+        </li>
+        <li>
+          <strong>Writing and speaking.</strong> I co-authored <a href="https://www.kodeco.com/books/ios-app-distribution-best-practices/v1.0" rel="noopener"><cite>iOS App Distribution &amp; Best Practices</cite></a> for raywenderlich.com, now Kodeco, and gave a droidcon talk on <a href="https://youtu.be/OVJlaVmSm9A" rel="noopener">future-proofing your Android release process</a>.
+        </li>
+        <li>
+          <strong>My own apps.</strong> I still build and ship my own iOS apps,
+          <!-- Astro drops a line break directly before a link, which glued "like" to the link text. -->
+          like <a href="https://apps.apple.com/us/app/retro-keypad-t9-keyboard/id6819955961" rel="noopener">Retro Keypad</a>, a classic multi-tap T9 keyboard for iPhone,
+          and <a href="https://apps.apple.com/us/app/rune-writer-runic-translator/id6818287356" rel="noopener">Rune Writer</a>, which turns ordinary text into runes.
+        </li>
+      </ul>
+      <p><a href="/portfolio/">Portfolio</a> · <a href="/experience/">Experience</a></p>
+    </section>
+
+    <section id="about" aria-labelledby="about-me">
+      <h2 id="about-me">A bit about me</h2>
+      <p>
+        I grew up in Johannesburg and now live in Poznań, Poland, so I work with teams remotely from the EU, on
+        Central European Time.
+      </p>
+      <p>
+        This site started in 2016 as {site.blogTitle}, a blog about iOS and software practice. The writing is
+        still here. I've changed a fair bit since.
+      </p>
+    </section>
+
+    <section id="contact" aria-labelledby="lets-talk">
+      <h2 id="lets-talk">Let's talk</h2>
+      <p>
+        Tell me what's making releases harder than they need to be. If you're not sure where to start, we can
+        figure it out on a free intro call: email me a line or two about your app and we'll find a time. If you'd
+        rather begin with something concrete, ask about a release audit.
+      </p>
+      <ContactLinks enquiry={{ label: "Ask about a release audit", subject: leadService.enquirySubject }} />
+      <p class="contact-address">Or write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    </section>
+
+    <section aria-labelledby="writing">
+      <h2 id="writing">Writing</h2>
+      <ul class="latest-posts">
+        {latestPosts.map((post) => (
+          <li>
+            <a href={postPath(post)}>{post.data.title}</a>
+            <PostMeta date={post.data.date} minutes={readingMinutes(post)} />
+          </li>
+        ))}
+      </ul>
+      <p><a href="/blog/">All posts from {site.blogTitle} →</a></p>
+    </section>
+  </div>
+</BaseLayout>

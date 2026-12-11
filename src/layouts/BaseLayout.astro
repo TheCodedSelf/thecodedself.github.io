@@ -1,0 +1,77 @@
+---
+// The HTML shell for every page: metadata, social cards, structured data, analytics, header and footer.
+import "../styles/global.css";
+import GoogleAnalytics from "../components/GoogleAnalytics.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { personNode, serializeStructuredData, websiteNode, type StructuredDataNode } from "../lib/structuredData";
+import { site } from "../site";
+
+interface Props {
+  title?: string;
+  /** The whole browser-tab title, when "<title> - The Coded Self" says too little about the page. */
+  documentTitle?: string;
+  description?: string;
+  /** "article" for blog posts, so link previews show them as articles. */
+  kind?: "website" | "article";
+  /** This page's own structured data, added to the description of Keegan and the website every page carries. */
+  structuredData?: StructuredDataNode[];
+}
+const { title, documentTitle, description = site.description, kind = "website", structuredData = [] } = Astro.props;
+const fullTitle = documentTitle ?? (title ? `${title} - ${site.title}` : site.title);
+const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
+const socialImageUrl = new URL(site.socialImage.src, site.url).href;
+const structuredDataJson = serializeStructuredData([personNode(), websiteNode(), ...structuredData]);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" title={site.blogTitle} href="/feed.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content={kind} />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={documentTitle ?? title ?? site.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:width" content={String(site.socialImage.width)} />
+    <meta property="og:image:height" content={String(site.socialImage.height)} />
+    <meta property="og:image:alt" content={site.socialImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@RushKeegan" />
+    <script type="application/ld+json" set:html={structuredDataJson} />
+    <GoogleAnalytics measurementId={site.googleAnalyticsId} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <SiteHeader />
+    <main id="content">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      // Links to other websites open in a new tab, per owner direction. Doing it here covers every page,
+      // including Markdown posts, without tagging each link by hand; without JavaScript they open normally.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+        const isOtherWebsite = /^https?:$/.test(link.protocol) && link.hostname !== location.hostname;
+        if (!isOtherWebsite) continue;
+        link.target = "_blank";
+        link.relList.add("noopener");
+        // Screen reader users hear that focus will move to a new tab.
+        if (!link.querySelector(".visually-hidden")) {
+          const hint = document.createElement("span");
+          hint.className = "visually-hidden";
+          hint.textContent = " (opens in a new tab)";
+          link.append(hint);
+        }
+      }
+    </script>
+  </body>
+</html>

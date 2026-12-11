@@ -1,0 +1,19 @@
+---
+// Loads GA4 page-view tracking when a measurement ID is configured; renders nothing otherwise.
+interface Props {
+  measurementId: string;
+}
+const { measurementId } = Astro.props;
+const isMeasurementIdValid = /^G-[A-Z0-9]+$/.test(measurementId);
+---
+{isMeasurementIdValid && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+    <script is:inline define:vars={{ measurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", measurementId);
+    </script>
+  </>
+)}

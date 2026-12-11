@@ -1,0 +1,14 @@
+---
+// Publication date and estimated reading time for a post.
+interface Props {
+  date: Date;
+  minutes: number;
+}
+const { date, minutes } = Astro.props;
+const dateFormatter = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
+---
+<p class="post-meta">
+  <time datetime={date.toISOString().slice(0, 10)}>{dateFormatter.format(date)}</time>
+  <span aria-hidden="true"> · </span>
+  <span>{minutes} min read</span>
+</p>

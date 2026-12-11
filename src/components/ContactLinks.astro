@@ -1,0 +1,19 @@
+---
+// The ways to get in touch: an intro call (always the main next step) and, optionally, an enquiry about
+// one specific service. Both are email links for now; booking and an enquiry form wait until their
+// destination is decided.
+import { site } from "../site";
+
+interface Props {
+  /** A second, service-specific route, e.g. asking about a release audit. */
+  enquiry?: { label: string; subject: string };
+}
+const { enquiry } = Astro.props;
+
+/** An email link with its subject filled in, so enquiries arrive already labelled. */
+const emailLink = (subject: string) => `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}`;
+---
+<p class="contact-links">
+  <a class="button button-primary" href={emailLink("Intro call")}>Email to arrange an intro call</a>
+  {enquiry && <a class="button" href={emailLink(enquiry.subject)}>{enquiry.label}</a>}
+</p>

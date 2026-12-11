@@ -1,0 +1,11 @@
+---
+// Footer with the author's profiles elsewhere and the copyright line.
+import { site, socialProfiles } from "../site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <ul class="social-links">
+    {socialProfiles.map((profile) => <li><a href={profile.href} rel="me">{profile.name}</a></li>)}
+  </ul>
+  <p>© {year} {site.author.name}</p>
+</footer>

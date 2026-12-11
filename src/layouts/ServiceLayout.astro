@@ -1,0 +1,57 @@
+---
+// Layout for a page about one thing Keegan can be hired for: a title and lede, the page's sections,
+// then a contact section and links to the other services.
+import BaseLayout from "./BaseLayout.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import { serviceNode, type StructuredDataNode } from "../lib/structuredData";
+import { leadService, otherServices, site, type Service } from "../site";
+
+interface Props {
+  service: Service;
+  lede: string;
+  /** Label for this page's own enquiry button, e.g. "Ask about a release audit". */
+  enquiryLabel: string;
+  /** Opening line of the closing contact section. */
+  contactPrompt: string;
+  /** The page's own structured data beyond the service itself, such as its FAQ. */
+  structuredData?: StructuredDataNode[];
+}
+const { service, lede, enquiryLabel, contactPrompt, structuredData = [] } = Astro.props;
+const enquiry = { label: enquiryLabel, subject: service.enquirySubject };
+const moreServices = [leadService, ...otherServices].filter((other) => other.href !== service.href);
+---
+<BaseLayout
+  title={service.title}
+  documentTitle={service.documentTitle}
+  description={service.summary}
+  structuredData={[serviceNode(service), ...structuredData]}
+>
+  <div class="sections service">
+    <section class="service-hero" aria-labelledby="service-title">
+      <h1 id="service-title">{service.title}</h1>
+      <p class="lede">{lede}</p>
+      <ContactLinks enquiry={enquiry} />
+    </section>
+
+    <slot />
+
+    <section id="contact" aria-labelledby="lets-talk">
+      <h2 id="lets-talk">Let's talk</h2>
+      <p>
+        {contactPrompt} If you're not sure where to start, we can figure it out on a free intro call: email me a
+        line or two about your app or your team, and we'll find a time.
+      </p>
+      <ContactLinks enquiry={enquiry} />
+      <p class="contact-address">Or write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    </section>
+
+    <nav class="more-services" aria-labelledby="more-services">
+      <h2 id="more-services">More ways I can help</h2>
+      <ul class="service-list">
+        {moreServices.map((other) => (
+          <li><a href={other.href}>{other.title}</a> <span>{other.summary}</span></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>

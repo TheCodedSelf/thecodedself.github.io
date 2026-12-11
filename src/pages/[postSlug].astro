@@ -1,0 +1,34 @@
+---
+// A single blog post at its original URL.
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BookBanner from "../components/BookBanner.astro";
+import PostMeta from "../components/PostMeta.astro";
+import { getPostsNewestFirst, postExcerpt, postPath, readingMinutes } from "../lib/posts";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPostsNewestFirst();
+  return posts.map((post, index) => ({
+    params: { postSlug: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={post.data.title} description={postExcerpt(post)} kind="article">
+  <article class="prose post">
+    <header>
+      <h1>{post.data.title}</h1>
+      <PostMeta date={post.data.date} minutes={readingMinutes(post)} />
+    </header>
+    <Content />
+  </article>
+  <nav class="pagination" aria-label="More posts">
+    {older && <a href={postPath(older)} rel="prev">← {older.data.title}</a>}
+    {newer && <a href={postPath(newer)} rel="next">{newer.data.title} →</a>}
+  </nav>
+  <BookBanner />
+</BaseLayout>
