@@ -13,7 +13,9 @@ const builtFileForPath = (path) => {
   return decoded.endsWith("/") ? join(outputDir, decoded, "index.html") : join(outputDir, decoded);
 };
 
-const currentPaths = ["/blog/", "/blog/page2/", "/feed.xml", "/sitemap.xml", "/favicon.ico", "/CNAME"];
+const currentPaths = [
+  "/mobile-releases/", "/ready-to-ship/", "/apple-app-rescue/", "/software-projects/",
+  "/blog/", "/blog/page2/", "/feed.xml", "/sitemap.xml", "/favicon.ico", "/CNAME"];
 for (const path of [...legacyPaths, ...currentPaths]) {
   if (!existsSync(builtFileForPath(path))) failures.push(`missing page: ${path}`);
 }

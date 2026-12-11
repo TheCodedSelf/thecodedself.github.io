@@ -147,6 +147,17 @@ h3 {
   text-decoration: underline;
 }
 
+/* Four navigation links wrapped "Resume" onto its own line at phone width; tighter spacing keeps one row. */
+@media (max-width: 30rem) {
+  .site-header nav ul {
+    column-gap: 0.9rem;
+  }
+
+  .site-header nav a {
+    font-size: 0.95rem;
+  }
+}
+
 .site-footer {
   margin-top: 4rem;
   padding-block: 2rem;
@@ -161,22 +172,23 @@ h3 {
   color: var(--muted);
 }
 
-/* Home page: one column of sections, each opened by a rule so the long page stays easy to scan. */
+/* Home and service pages: one column of sections, each opened by a rule so long pages stay easy to scan. */
 
-.home section {
+.sections > section,
+.sections > nav {
   padding-block: 1rem 1.5rem;
 }
 
-.home section + section {
+.sections > * + * {
   border-top: 1px solid var(--border);
 }
 
-.home h2 {
+.sections h2 {
   margin-top: 1.5rem;
   font-size: 1.5rem;
 }
 
-.home h3 {
+.sections h3 {
   margin-top: 2rem;
   font-size: 1.1rem;
 }
@@ -189,7 +201,8 @@ h3 {
   object-fit: cover;
 }
 
-.home-hero h1 {
+.home-hero h1,
+.service-hero h1 {
   margin: 1.25rem 0 0.5rem;
   font-size: clamp(1.9rem, 6vw, 2.6rem);
 }
@@ -261,6 +274,82 @@ h3 {
 .steps li {
   margin-block: 0.75rem;
   padding-left: 0.25rem;
+}
+
+.service-hero h1 {
+  margin-top: 0.5rem;
+}
+
+.service-list {
+  padding: 0;
+  list-style: none;
+}
+
+.service-list li {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.service-list li:last-child {
+  border-bottom: 0;
+}
+
+.service-list a {
+  display: block;
+  font-weight: 600;
+}
+
+.service-list span {
+  color: var(--muted);
+}
+
+/* "At a glance": label beside answer on wide screens, stacked on phones. */
+.glance {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 1rem 0 0;
+  padding: 0.5rem 1.25rem 1rem;
+  background: var(--surface);
+  border-radius: 8px;
+}
+
+.glance dt {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.glance dd {
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .glance {
+    grid-template-columns: 10rem 1fr;
+    gap: 0 1rem;
+  }
+
+  .glance dd {
+    margin-top: 0.75rem;
+  }
+}
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq details:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.faq summary {
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq details p {
+  margin-top: 0;
 }
 
 .latest-posts {

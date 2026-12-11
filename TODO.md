@@ -7,5 +7,5 @@
   - Rollback: set Pages → Source back to "Deploy from a branch" (`master`) and revert the merge commit.
 
 ## Decide
-- [ ] Review the new home page draft (`npm run dev`, then `/` and `/blog/`) and answer the open decisions Claude listed: contact address, photo, talk/app links, testimonials, Resume/Portfolio, Twitter/Medium links, and whether the release consulting landing page becomes a page on this site.
+- [ ] Review the new home page and service pages (`npm run dev`, then `/`, `/mobile-releases/`, `/ready-to-ship/`, `/apple-app-rescue/`, `/software-projects/` and `/blog/`) and answer the open decisions Claude listed: contact address, photo, talk/app links, testimonials, Resume/Portfolio, Twitter/Medium links, and what happens to the separate `mobile-release-consulting` landing page now that `/mobile-releases/` exists.
 - [ ] `LICENSE.txt` (MIT) now names you, and it covers the whole repo, including your posts. If you want the posts under different terms (all rights reserved, or CC BY), say so and the license can be limited to the code.

@@ -1,0 +1,33 @@
+---
+// Secondary offer: rescuing and modernizing existing iPhone, iPad and Mac apps.
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { otherServices } from "../site";
+const service = otherServices.find((s) => s.href === "/apple-app-rescue/")!;
+---
+<ServiceLayout
+  service={service}
+  lede="I like untangling older apps and doing the deeper work with Apple's frameworks across iPhone, iPad and Mac. Where there's a clear problem to solve, I can help hands-on or as a tech lead."
+  enquiryLabel="Ask about your app"
+  contactPrompt="Tell me about your app and what's going wrong with it."
+>
+  <section aria-labelledby="sound-familiar">
+    <h2 id="sound-familiar">Does this sound familiar?</h2>
+    <ul class="situations">
+      <li>The developer who built it has moved on, and nobody wants to touch it.</li>
+      <li>A new iOS or macOS release broke something.</li>
+      <li>Every small change takes weeks and breaks something else.</li>
+      <li>It's built on older code or patterns that make new features hard.</li>
+      <li>It needs to work well on iPad or Mac, not just iPhone.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how-i-approach-it">
+    <h2 id="how-i-approach-it">How I approach it</h2>
+    <ol class="steps">
+      <li><strong>Get it building and releasable.</strong> Before anything else, you should be able to ship a fix.</li>
+      <li><strong>Find what's actually hurting.</strong> We agree on the problems worth solving, and I'll tell you what I'd leave alone.</li>
+      <li><strong>Improve it step by step.</strong> Small, working changes rather than a risky rewrite, unless a rewrite really is the better call. If it is, I'll explain why.</li>
+      <li><strong>Leave it understandable.</strong> Whoever works on it next should be able to find their way around.</li>
+    </ol>
+  </section>
+</ServiceLayout>

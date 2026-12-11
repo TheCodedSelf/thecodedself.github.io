@@ -28,9 +28,49 @@ export interface NavigationLink {
 }
 
 export const navigation: NavigationLink[] = [
+  { title: "Mobile releases", href: "/mobile-releases/" },
   { title: "Writing", href: "/blog/" },
   { title: "Portfolio", href: "/portfolio/" },
   { title: "Resume", href: "/resume/" },
+];
+
+/** Something Keegan can be hired for, with its own page and a one-line summary for lists of services. */
+export interface Service {
+  title: string;
+  href: string;
+  summary: string;
+  /** Subject line for an email enquiry about this service, so it arrives already labelled. */
+  enquirySubject: string;
+}
+
+/** The main offer, which the home page leads with. */
+export const leadService: Service = {
+  title: "Mobile release management",
+  href: "/mobile-releases/",
+  summary: "Make iOS and Android releases easier to run, easier to see and easier to hand over.",
+  enquirySubject: "Release audit",
+};
+
+/** Secondary offers, each with a smaller page of its own. */
+export const otherServices: Service[] = [
+  {
+    title: "Get an app ready to ship",
+    href: "/ready-to-ship/",
+    summary: "Take a working build, prototype or agent-written app through signing, store readiness, submission and review.",
+    enquirySubject: "Getting an app ready to ship",
+  },
+  {
+    title: "Rescue or modernize an Apple app",
+    href: "/apple-app-rescue/",
+    summary: "Untangle an older iPhone, iPad or Mac app, with hands-on help or as a tech lead.",
+    enquirySubject: "Apple app rescue",
+  },
+  {
+    title: "Something else irritating you?",
+    href: "/software-projects/",
+    summary: "A repetitive job, a spreadsheet workflow or a product that could be smarter. If software could help, tell me about it.",
+    enquirySubject: "Software project",
+  },
 ];
 
 /** A profile elsewhere on the web, shown in the footer. */

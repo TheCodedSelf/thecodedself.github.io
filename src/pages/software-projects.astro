@@ -1,0 +1,32 @@
+---
+// Secondary offer: general software help for problems that aren't mobile releases or Apple apps.
+// Kept deliberately small; workflow automation and smarter products may become their own pages later.
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { otherServices } from "../site";
+const service = otherServices.find((s) => s.href === "/software-projects/")!;
+---
+<ServiceLayout
+  service={service}
+  lede="Is something irritating you or your team? If there's a job you could do more efficiently with the help of software, I'm happy to help."
+  enquiryLabel="Tell me about it"
+  contactPrompt="Tell me what's getting in the way."
+>
+  <section aria-labelledby="the-kind-of-thing">
+    <h2 id="the-kind-of-thing">The kind of thing I mean</h2>
+    <ul class="situations">
+      <li>A repetitive job someone does by hand every week.</li>
+      <li>A workflow held together by spreadsheets and copy-paste.</li>
+      <li>Tools that don't talk to each other.</li>
+      <li>A product that could be smarter about what it already knows.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how-it-works">
+    <h2 id="how-it-works">How it works</h2>
+    <p>
+      I start by looking at how you actually work today. We agree on what's worth building, and I'll suggest the
+      simplest thing that solves the problem, which is sometimes a tool you already have. Then I build it, and make
+      sure someone on your team knows how it works.
+    </p>
+  </section>
+</ServiceLayout>

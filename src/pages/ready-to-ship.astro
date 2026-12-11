@@ -1,0 +1,46 @@
+---
+// Secondary offer: taking a working build to a submitted, review-ready release.
+// Never implies approval is guaranteed; it is one service, not separate human and AI tracks.
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { otherServices } from "../site";
+const service = otherServices.find((s) => s.href === "/ready-to-ship/")!;
+---
+<ServiceLayout
+  service={service}
+  lede="You have a working build, maybe a prototype or code a coding agent helped write, and you need someone to take responsibility for getting it into the App Store or Google Play."
+  enquiryLabel="Ask about getting your app ready"
+  contactPrompt="Tell me where your app is and where it needs to get to."
+>
+  <section aria-labelledby="sound-familiar">
+    <h2 id="sound-familiar">Does this sound familiar?</h2>
+    <ul class="situations">
+      <li>The app works on your phone, but nobody has shipped it to a store before.</li>
+      <li>Signing, certificates and provisioning are a mystery, or they broke.</li>
+      <li>You were rejected and aren't sure what the reviewer wants.</li>
+      <li>The code came together fast, and you'd like someone to check it before real users do.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="what-i-help-with">
+    <h2 id="what-i-help-with">What I help with</h2>
+    <dl class="offer">
+      <dt>Signing and builds</dt>
+      <dd>Certificates, profiles and keys sorted out, and a repeatable build to TestFlight and Play testing tracks.</dd>
+      <dt>Store listing and privacy details</dt>
+      <dd>App Store Connect and Play Console set up, with privacy details that match what the app actually does.</dd>
+      <dt>Review readiness</dt>
+      <dd>A practical check against the store guidelines for the things that commonly trip apps up, plus the rough edges a rushed build tends to have.</dd>
+      <dt>Submission and replies</dt>
+      <dd>Submitting, answering reviewer questions and working through a rejection if one comes.</dd>
+    </dl>
+    <p>
+      Everything happens in your own developer accounts, and the steps are set up so you can reuse them for the
+      next release. Nobody can promise approval, but I can make sure you're not caught out by the avoidable
+      things.
+    </p>
+    <p>
+      Once you're shipping regularly, <a href="/mobile-releases/">release management</a> can make the whole
+      process easier to run.
+    </p>
+  </section>
+</ServiceLayout>

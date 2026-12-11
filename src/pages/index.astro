@@ -1,16 +1,16 @@
 ---
 // Home page: who Keegan is, what he can be hired for, what working with him is like, and how to get in touch.
-// The writing archive is secondary and lives at /blog/; the latest few posts are linked at the end.
+// Each service is summarized here and explained on its own page; the writing archive is secondary (/blog/).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactLinks from "../components/ContactLinks.astro";
 import PostMeta from "../components/PostMeta.astro";
 import { getPostsNewestFirst, postPath, readingMinutes } from "../lib/posts";
-import { site } from "../site";
+import { leadService, otherServices, site } from "../site";
 
 const latestPosts = (await getPostsNewestFirst()).slice(0, 3);
 ---
 <BaseLayout>
-  <div class="home">
+  <div class="sections">
     <section class="home-hero" aria-labelledby="hello">
       <img src={site.author.avatar} alt="Keegan Rush" width="112" height="121" />
       <h1 id="hello">Hi, I'm Keegan Rush.</h1>
@@ -23,98 +23,40 @@ const latestPosts = (await getPostsNewestFirst()).slice(0, 3);
         an EU-based fractional release manager or hands-on consultant: one accountable person, a clear job,
         and a release process your team can run without me.
       </p>
-      <ContactLinks />
+      <p class="contact-links">
+        <a class="button button-primary" href={leadService.href}>How I help with mobile releases</a>
+        <a class="button" href="#contact">Get in touch</a>
+      </p>
     </section>
 
     <section id="work-with-me" aria-labelledby="releases">
       <h2 id="releases">Mobile releases your team can run without me</h2>
       <p>
         Most release pain isn't a code problem. It's a build only one person knows how to produce, a checklist
-        that lives in someone's head, and a thread asking whether the build is ready yet.
+        that lives in someone's head, and a thread asking whether the build is ready yet. I fix that alongside
+        your team:
       </p>
-
-      <h3>Does this sound familiar?</h3>
       <ul class="situations">
-        <li>Only one person knows how to ship, and nobody likes it when they're on holiday.</li>
-        <li>QA isn't sure which build they're meant to test.</li>
-        <li>Every release, someone asks in Slack whether the build is ready.</li>
-        <li>Store review throws a spanner in the works and the release plan falls apart.</li>
-        <li>Getting one release out takes so long that you ship less often than you'd like, and a hotfix is harder than it should be.</li>
-        <li>Client or white-label apps each have their own accounts, sign-offs and timelines, so every new app adds another round of the same checks.</li>
+        <li><strong>Automate the repeatable work:</strong> builds, signing, checks, distribution and store uploads.</li>
+        <li><strong>Make release status visible:</strong> one place to see what's going out, what's blocked and who needs to act.</li>
+        <li><strong>Leave your team equipped to run it:</strong> a runbook, a real release together, and me as backup.</li>
       </ul>
-
-      <h3>What I do about it</h3>
-      <dl class="offer">
-        <dt>Automate the repeatable work</dt>
-        <dd>
-          I start by tracing how a release actually happens today, then automate what makes sense for your team:
-          builds, signing, checks, distribution, store uploads and handoffs. Where it's practical, I work with
-          the tools you already use.
-        </dd>
-        <dt>Make release status visible</dt>
-        <dd>
-          Your team gets one reliable place to see which build is going out, what passed, what's blocked and who
-          needs to act. That might be a dashboard, or a view in a tool you already have.
-        </dd>
-        <dt>Leave your team equipped to run it</dt>
-        <dd>
-          I document the workflow and its exceptions, including when to pause a rollout and how to get a hotfix out.
-          We run a real release together, and you keep the access, configuration and a runbook your team can
-          maintain. I can stay on as backup if we agree on that, but the process shouldn't live in my head.
-        </dd>
-      </dl>
-      <p>
-        I'm happy to get hands-on and help run your releases while we fix the process. The finish line is simple:
-        your team runs the next release, and I'm there as backup.
-      </p>
       <p>
         One app with a painful release process is a great fit. So are agencies, white-label teams and businesses
         looking after several apps.
       </p>
-
-      <h3>How we'd start</h3>
-      <ol class="steps">
-        <li>
-          <strong>A free intro call.</strong> We talk about your apps, your team and what's getting in the way. If
-          I'm not the right fit, I'll say so.
-        </li>
-        <li>
-          <strong>Walk through a real release.</strong> We map the tools, owners, approvals and handoffs. This can
-          be a standalone release audit: you get a map of how you ship today and the few fixes that would make
-          the biggest difference. Take the plan and run with it, or bring me in to help.
-        </li>
-        <li>
-          <strong>Improve the workflow together.</strong> We fix the biggest bottlenecks first, automate the
-          repeatable steps and keep human approval where it matters.
-        </li>
-        <li>
-          <strong>Your team runs the next release.</strong> I'm there as backup. Follow-up support is available
-          if you want it, not something you need to keep shipping.
-        </li>
-      </ol>
+      <p class="contact-links">
+        <a class="button button-primary" href={leadService.href}>See how release management works</a>
+      </p>
     </section>
 
     <section aria-labelledby="other-help">
       <h2 id="other-help">Other ways I can help</h2>
-      <dl class="offer">
-        <dt>Get an app ready to ship</dt>
-        <dd>
-          You have a working build, maybe a prototype or code a coding agent helped write, and you need someone to
-          take responsibility for the real-world part: signing, privacy details, the store listing, review
-          readiness and submission, and working through a rejection if one comes. Nobody can promise approval,
-          but I can make sure you're not caught out by the avoidable things.
-        </dd>
-        <dt>Rescue or modernize an Apple app</dt>
-        <dd>
-          I like untangling older apps and doing the deeper work with Apple's frameworks across iPhone, iPad and
-          Mac. Where there's a clear problem to solve, I can help hands-on or as a tech lead.
-        </dd>
-        <dt>Something else irritating you?</dt>
-        <dd>
-          A repetitive job, a workflow held together by spreadsheets, a product that could be smarter. If software
-          could make it better, tell me about it.
-        </dd>
-      </dl>
+      <ul class="service-list">
+        {otherServices.map((service) => (
+          <li><a href={service.href}>{service.title}</a> <span>{service.summary}</span></li>
+        ))}
+      </ul>
     </section>
 
     <section aria-labelledby="how-i-work">
@@ -133,17 +75,11 @@ const latestPosts = (await getPostsNewestFirst()).slice(0, 3);
       <h2 id="background">Background</h2>
       <ul class="proof">
         <li>
-          <strong>Runway.</strong> At Runway, I helped build a platform that automates mobile releases and brings
-          release status together across the tools teams already use. That work gave me a view into how
-          different teams ship and where their processes get stuck. I'm independent now, and this work isn't
-          affiliated with Runway.
+          <strong>Runway.</strong> I helped build a platform that automates mobile releases and brings release
+          status together across the tools teams already use. I'm independent now, and not affiliated with Runway.
         </li>
         <li>
-          <strong><a href="https://androidmakers.droidcon.com/2026/keegan-rush" rel="noopener">Future-proofing your Android release process</a>.</strong> My droidcon talk about what goes wrong when releases break down, and the practices that make them more
-          dependable.
-        </li>
-        <li>
-          <strong><a href="https://www.kodeco.com/books/ios-app-distribution-best-practices/v1.0" rel="noopener"><cite>iOS App Distribution &amp; Best Practices</cite></a>.</strong> I co-authored this book on signing, testing and distributing iOS apps for raywenderlich.com, now Kodeco.
+          <strong>Writing and speaking.</strong> I co-authored <a href="https://www.kodeco.com/books/ios-app-distribution-best-practices/v1.0" rel="noopener"><cite>iOS App Distribution &amp; Best Practices</cite></a> for raywenderlich.com, now Kodeco, and gave a droidcon talk on <a href="https://androidmakers.droidcon.com/2026/keegan-rush" rel="noopener">future-proofing your Android release process</a>.
         </li>
         <li>
           <strong>My own apps.</strong> I still build and ship my own iOS apps, like Retro Keypad, a classic
@@ -172,7 +108,7 @@ const latestPosts = (await getPostsNewestFirst()).slice(0, 3);
         figure it out on a free intro call: email me a line or two about your app and we'll find a time. If you'd
         rather begin with something concrete, ask about a release audit.
       </p>
-      <ContactLinks />
+      <ContactLinks enquiry={{ label: "Ask about a release audit", subject: leadService.enquirySubject }} />
       <p class="contact-address">Or write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
     </section>
 

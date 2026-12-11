@@ -4,7 +4,9 @@ Keegan Rush's personal site at https://www.thecodedself.com, built with [Astro](
 
 ## Where things live
 
-- Home page copy: `src/pages/index.astro`. The two contact buttons: `src/components/ContactLinks.astro`.
+- Home page copy: `src/pages/index.astro`. It summarizes each service and links to its page.
+- Service pages: `src/pages/mobile-releases.astro` (the lead offer, in full), `ready-to-ship.astro`, `apple-app-rescue.astro` and `software-projects.astro`, sharing `src/layouts/ServiceLayout.astro`. Their titles, URLs and one-line summaries live in `src/site.ts` (`leadService`, `otherServices`), which the home page, sitemap and "More ways I can help" lists read.
+- Contact buttons (email links): `src/components/ContactLinks.astro`.
 - Writing archive: `/blog/`, `/blog/page2/`…; posts keep their original URLs.
 - Old paths that moved (`/about/`, `/work-with-me/`, `/page2/`…) redirect via `redirects` in `astro.config.mjs`.
 
