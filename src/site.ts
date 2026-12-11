@@ -13,6 +13,24 @@ export const site = {
     // Speaking at Android Makers by droidcon (photo: Soriya Thach), cropped to head and shoulders.
     avatar: "/assets/images/keegan-rush.jpg",
     location: "Poznań, Poland",
+    // How search engines and AI answers should describe Keegan (structured data on every page).
+    jobTitle: "Fractional mobile release manager",
+    knowsAbout: [
+      "Mobile release management",
+      "iOS app distribution",
+      "Android app releases",
+      "App Store review",
+      "Google Play releases",
+      "Mobile CI/CD",
+    ],
+  },
+  // Link preview image for every page: Keegan speaking at Android Makers by droidcon (photo: Soriya Thach),
+  // cropped to the 1200×630 size LinkedIn, Slack and X show large.
+  socialImage: {
+    src: "/assets/images/keegan-rush-social.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Keegan Rush speaking at Android Makers by droidcon",
   },
   // Candidate consulting address for the draft; the final public address is still the owner's decision.
   contactEmail: "thecodedself@gmail.com",
@@ -40,6 +58,8 @@ export interface Service {
   title: string;
   href: string;
   summary: string;
+  /** Full browser-tab and search-result title, when the default "<title> - The Coded Self" says too little. */
+  documentTitle?: string;
   /** Subject line for an email enquiry about this service, so it arrives already labelled. */
   enquirySubject: string;
 }
@@ -48,6 +68,7 @@ export interface Service {
 export const leadService: Service = {
   title: "Mobile release management",
   href: "/mobile-releases/",
+  documentTitle: "Mobile release management for iOS & Android – Keegan Rush",
   summary: "Make iOS, Android and other app releases easier to run, easier to see and easier to hand over.",
   enquirySubject: "Release audit",
 };

@@ -2,10 +2,32 @@
 // The lead offer in full: fractional mobile release management for iOS, Android, Mac and other platforms, to any store.
 // Wording follows the approved positioning brief in the separate mobile-release-consulting repo.
 import ServiceLayout from "../layouts/ServiceLayout.astro";
+import { faqPageNode, type FrequentQuestion } from "../lib/structuredData";
 import { leadService } from "../site";
+
+// Shown in "Common questions" and published as FAQ structured data, so search engines read the same answers.
+const questions: FrequentQuestion[] = [
+  {
+    question: "Do we need to switch tools?",
+    answerHtml: "No. I start with your existing CI, app store accounts and team tools. If there's a gap, we'll decide together how best to fill it.",
+  },
+  {
+    question: "Can you help with our first release or a rejection?",
+    answerHtml: `Yes. I can help with store readiness, submission and review issues, and set up the steps you'll reuse for future releases. See <a href="/ready-to-ship/">getting an app ready to ship</a>.`,
+  },
+  {
+    question: "Which platforms and app stores do you work with?",
+    answerHtml: "All of them. I've shipped iOS, Android and Mac apps to the App Store, Google Play and other Android stores like Huawei AppGallery, Samsung Galaxy Store, Amazon Appstore and Vivo. Release management is a global problem, wherever your users are. We can focus on one platform or store, or set up a shared release process across all of them.",
+  },
+  {
+    question: "Do we have to keep you on after handover?",
+    answerHtml: "No. I'll help your team run the next release and leave a runbook you can maintain. Follow-up support is optional.",
+  },
+];
 ---
 <ServiceLayout
   service={leadService}
+  structuredData={[faqPageNode(leadService.href, questions)]}
   lede="I help mobile teams make releases easier to run, easier to see and easier to hand over. I'll get hands-on and help run your releases while we fix the process, and the finish line is your team running the next one without me."
   enquiryLabel="Ask about a release audit"
   contactPrompt="Tell me what's making releases harder than they need to be."
@@ -29,7 +51,8 @@ import { leadService } from "../site";
   <section aria-labelledby="why-it-matters">
     <h2 id="why-it-matters">Why releases deserve attention</h2>
     <p>
-      Building an app and shipping it are different problems. A mobile release has to get through signing,
+      Mobile release management is the work of getting an app update from a finished build into your users'
+      hands. Building an app and shipping it are different problems: a release has to get through signing,
       testing, store review and a rollout you can pause but not simply undo, and your users update when they get
       around to it.
     </p>
@@ -137,22 +160,12 @@ import { leadService } from "../site";
   <section aria-labelledby="questions">
     <h2 id="questions">Common questions</h2>
     <div class="faq">
-      <details>
-        <summary>Do we need to switch tools?</summary>
-        <p>No. I start with your existing CI, app store accounts and team tools. If there's a gap, we'll decide together how best to fill it.</p>
-      </details>
-      <details>
-        <summary>Can you help with our first release or a rejection?</summary>
-        <p>Yes. I can help with store readiness, submission and review issues, and set up the steps you'll reuse for future releases. See <a href="/ready-to-ship/">getting an app ready to ship</a>.</p>
-      </details>
-      <details>
-        <summary>Which platforms and app stores do you work with?</summary>
-        <p>All of them. I've shipped iOS, Android and Mac apps to the App Store, Google Play and other Android stores like Huawei AppGallery, Samsung Galaxy Store, Amazon Appstore and Vivo. Release management is a global problem, wherever your users are. We can focus on one platform or store, or set up a shared release process across all of them.</p>
-      </details>
-      <details>
-        <summary>Do we have to keep you on after handover?</summary>
-        <p>No. I'll help your team run the next release and leave a runbook you can maintain. Follow-up support is optional.</p>
-      </details>
+      {questions.map(({ question, answerHtml }) => (
+        <details>
+          <summary>{question}</summary>
+          <p set:html={answerHtml} />
+        </details>
+      ))}
     </div>
   </section>
 </ServiceLayout>

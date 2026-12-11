@@ -1,20 +1,27 @@
 ---
-// The HTML shell for every page: metadata, social cards, analytics, header and footer.
+// The HTML shell for every page: metadata, social cards, structured data, analytics, header and footer.
 import "../styles/global.css";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { personNode, serializeStructuredData, websiteNode, type StructuredDataNode } from "../lib/structuredData";
 import { site } from "../site";
 
 interface Props {
   title?: string;
+  /** The whole browser-tab title, when "<title> - The Coded Self" says too little about the page. */
+  documentTitle?: string;
   description?: string;
   /** "article" for blog posts, so link previews show them as articles. */
   kind?: "website" | "article";
+  /** This page's own structured data, added to the description of Keegan and the website every page carries. */
+  structuredData?: StructuredDataNode[];
 }
-const { title, description = site.description, kind = "website" } = Astro.props;
-const fullTitle = title ? `${title} - ${site.title}` : site.title;
+const { title, documentTitle, description = site.description, kind = "website", structuredData = [] } = Astro.props;
+const fullTitle = documentTitle ?? (title ? `${title} - ${site.title}` : site.title);
 const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
+const socialImageUrl = new URL(site.socialImage.src, site.url).href;
+const structuredDataJson = serializeStructuredData([personNode(), websiteNode(), ...structuredData]);
 ---
 <!doctype html>
 <html lang="en">
@@ -30,11 +37,16 @@ const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content={kind} />
     <meta property="og:site_name" content={site.title} />
-    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:title" content={documentTitle ?? title ?? site.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:width" content={String(site.socialImage.width)} />
+    <meta property="og:image:height" content={String(site.socialImage.height)} />
+    <meta property="og:image:alt" content={site.socialImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@RushKeegan" />
+    <script type="application/ld+json" set:html={structuredDataJson} />
     <GoogleAnalytics measurementId={site.googleAnalyticsId} />
   </head>
   <body>

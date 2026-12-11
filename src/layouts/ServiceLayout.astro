@@ -3,6 +3,7 @@
 // then a contact section and links to the other services.
 import BaseLayout from "./BaseLayout.astro";
 import ContactLinks from "../components/ContactLinks.astro";
+import { serviceNode, type StructuredDataNode } from "../lib/structuredData";
 import { leadService, otherServices, site, type Service } from "../site";
 
 interface Props {
@@ -12,12 +13,19 @@ interface Props {
   enquiryLabel: string;
   /** Opening line of the closing contact section. */
   contactPrompt: string;
+  /** The page's own structured data beyond the service itself, such as its FAQ. */
+  structuredData?: StructuredDataNode[];
 }
-const { service, lede, enquiryLabel, contactPrompt } = Astro.props;
+const { service, lede, enquiryLabel, contactPrompt, structuredData = [] } = Astro.props;
 const enquiry = { label: enquiryLabel, subject: service.enquirySubject };
 const moreServices = [leadService, ...otherServices].filter((other) => other.href !== service.href);
 ---
-<BaseLayout title={service.title} description={service.summary}>
+<BaseLayout
+  title={service.title}
+  documentTitle={service.documentTitle}
+  description={service.summary}
+  structuredData={[serviceNode(service), ...structuredData]}
+>
   <div class="sections service">
     <section class="service-hero" aria-labelledby="service-title">
       <h1 id="service-title">{service.title}</h1>
