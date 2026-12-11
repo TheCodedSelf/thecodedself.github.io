@@ -1,0 +1,14 @@
+---
+// One post in a list: title, date, reading time and a short excerpt linking to the full post.
+import { postExcerpt, postPath, readingMinutes, type Post } from "../lib/posts";
+import PostMeta from "./PostMeta.astro";
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+---
+<article class="post-summary">
+  <h2><a href={postPath(post)}>{post.data.title}</a></h2>
+  <PostMeta date={post.data.date} minutes={readingMinutes(post)} />
+  <p>{postExcerpt(post)}</p>
+</article>

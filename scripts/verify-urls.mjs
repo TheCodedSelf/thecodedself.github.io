@@ -1,0 +1,35 @@
+// Checks the built site still serves every URL the Jekyll site published, plus the feed and sitemap,
+// and that every root-relative image or link in the output points at a file that exists.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const outputDir = new URL("../dist/", import.meta.url).pathname;
+const legacyPaths = readFileSync(new URL("legacy-urls.txt", import.meta.url), "utf8").split("\n").filter(Boolean);
+const failures = [];
+
+const builtFileForPath = (path) => {
+  const decoded = decodeURIComponent(path.split(/[?#]/)[0]);
+  return decoded.endsWith("/") ? join(outputDir, decoded, "index.html") : join(outputDir, decoded);
+};
+
+for (const path of [...legacyPaths, "/feed.xml", "/sitemap.xml", "/favicon.ico", "/CNAME"]) {
+  if (!existsSync(builtFileForPath(path))) failures.push(`missing page: ${path}`);
+}
+
+const htmlFiles = readdirSync(outputDir, { recursive: true }).filter((file) => file.endsWith(".html"));
+for (const file of htmlFiles) {
+  const html = readFileSync(join(outputDir, file), "utf8");
+  for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {
+    // Other GitHub Pages projects (e.g. /Hush-Time, /gettraverse) live on the same domain but outside this repo.
+    const isOtherProjectSite = /^\/(Hush-Time|gettraverse)\b/.test(url);
+    if (!url.startsWith("//") && !isOtherProjectSite && !existsSync(builtFileForPath(url))) {
+      failures.push(`broken link in ${file}: ${url}`);
+    }
+  }
+}
+
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+console.log(`OK: ${legacyPaths.length} legacy URLs present; links in ${htmlFiles.length} pages resolve.`);

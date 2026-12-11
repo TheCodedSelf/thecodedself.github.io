@@ -1,0 +1,61 @@
+// Blog post queries and derived reading details (URLs, excerpts, reading time, home page pages).
+import { getCollection, type CollectionEntry } from "astro:content";
+import { site } from "../site";
+
+export type Post = CollectionEntry<"posts">;
+
+/** All posts, newest first. */
+export async function getPostsNewestFirst(): Promise<Post[]> {
+  const posts = await getCollection("posts");
+  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+export function postPath(post: Post): string {
+  return `/${post.id}/`;
+}
+
+/** The home page's chunks of posts; page 1 is "/" and page N is "/pageN/", matching the old Jekyll paginator. */
+export function homePagePath(pageNumber: number): string {
+  return pageNumber === 1 ? "/" : `/page${pageNumber}/`;
+}
+
+export function chunkIntoHomePages(posts: Post[]): Post[][] {
+  const pages: Post[][] = [];
+  for (let start = 0; start < posts.length; start += site.postsPerPage) {
+    pages.push(posts.slice(start, start + site.postsPerPage));
+  }
+  return pages;
+}
+
+/** Markdown reduced to readable words: code, images, HTML and link syntax removed. */
+function proseFromMarkdown(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[`*_>#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * A short plain-text summary: the first prose paragraph, skipping headings, quotes, images, code and HTML blocks.
+ * Jekyll used the first paragraph verbatim; a quote-only opening paragraph made poor summaries, so those are skipped.
+ */
+export function postExcerpt(post: Post, maxLength = 220): string {
+  const paragraphs = (post.body ?? "").split(/\n\s*\n/);
+  const isProseParagraph = (block: string) => {
+    const trimmed = block.trim();
+    return trimmed.length > 0 && !/^(#|>|!\[|```|<|\\-|- |\* |\d+\. |\|)/.test(trimmed);
+  };
+  const firstProse = paragraphs.find(isProseParagraph) ?? "";
+  const text = proseFromMarkdown(firstProse);
+  if (text.length <= maxLength) return text;
+  return text.slice(0, text.lastIndexOf(" ", maxLength)) + "…";
+}
+
+export function readingMinutes(post: Post): number {
+  const words = proseFromMarkdown(post.body ?? "").split(" ").filter(Boolean).length;
+  return Math.max(1, Math.round(words / site.wordsPerMinute));
+}

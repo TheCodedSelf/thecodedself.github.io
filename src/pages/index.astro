@@ -1,0 +1,7 @@
+---
+// Home page: the newest posts.
+import HomePage from "../components/HomePage.astro";
+import { chunkIntoHomePages, getPostsNewestFirst } from "../lib/posts";
+const pages = chunkIntoHomePages(await getPostsNewestFirst());
+---
+<HomePage posts={pages[0] ?? []} pageNumber={1} pageCount={pages.length} />

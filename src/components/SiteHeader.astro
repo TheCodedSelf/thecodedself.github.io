@@ -1,0 +1,17 @@
+---
+// Site title and primary navigation, marking the section the reader is in.
+import { navigation, site } from "../site";
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <a class="site-title" href="/">{site.title}</a>
+  <nav aria-label="Main">
+    <ul>
+      {navigation.map((link) => (
+        <li>
+          <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>{link.title}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
