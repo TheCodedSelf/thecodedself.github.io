@@ -1,7 +1,7 @@
 # TODO: things only Keegan can do
 
 ## Go live
-- [ ] Review the site locally (`npm install && npm run dev`) in light and dark, at phone width: `/`, `/mobile-releases/`, `/ready-to-ship/`, `/apple-app-rescue/`, `/software-projects/`, `/blog/`, a post with code, Resume and Portfolio.
+- [ ] Review the site locally (`npm install && npm run dev`) in light and dark, at phone width: `/`, `/mobile-releases/`, `/ready-to-ship/`, `/apple-app-rescue/`, `/software-projects/`, `/blog/`, a post with code, Experience and Portfolio.
 - [ ] Send Claude your GA4 measurement ID (`G-…`) from Google Analytics → Admin → Data streams. It goes in `googleAnalyticsId` in `src/site.ts`; nothing is tracked until it's set.
 - [ ] Cutover: merge `astro-migration` into `master` and push, then in GitHub go to Settings → Pages → Source and choose **GitHub Actions**. Confirm the "Deploy to GitHub Pages" run passes and https://www.thecodedself.com loads.
   - Rollback: set Pages → Source back to "Deploy from a branch" (`master`) and revert the merge commit.
@@ -16,7 +16,7 @@
 
 ### Home page
 - [ ] Keep or replace the photo (it's the old one).
-- [ ] Keep "Mobile releases" in the header navigation, or go back to Writing · Portfolio · Resume.
+- [ ] Keep "Mobile releases" in the header navigation, or go back to Writing · Portfolio · Experience.
 
 ### Proof and links
 - [ ] Confirm the store name "Retro Keypad: T9 Keyboard" (vs "Retro T9 Keyboard") and send App Store links for it and Rune Writer if they're live.
@@ -24,7 +24,8 @@
 - [ ] Testimonials (Uteshlen Nadesan, Shaun Havelaar, 2017) are off the site; the photos are still in the repo. Recommendation: leave them off, since neither is about release work.
 
 ### Older pages and links
-- [ ] Portfolio and Resume are stale (raywenderlich.com, ShotFlow "Present"). Choose: trim and refresh, point Resume to LinkedIn, or leave as they are.
+- [ ] Portfolio is stale (raywenderlich.com era). Choose: trim and refresh, or leave as it is.
+- [ ] Review the refreshed Experience page: skill ratings for the new Runway-era skills, the Runway description, and whether to keep the "smarter than Claude" line.
 - [ ] Keep or drop the Twitter and Medium links in the footer.
 
 ### Copy

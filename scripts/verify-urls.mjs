@@ -14,7 +14,7 @@ const builtFileForPath = (path) => {
 };
 
 const currentPaths = [
-  "/mobile-releases/", "/ready-to-ship/", "/apple-app-rescue/", "/software-projects/",
+  "/mobile-releases/", "/ready-to-ship/", "/apple-app-rescue/", "/software-projects/", "/experience/",
   "/blog/", "/blog/page2/", "/feed.xml", "/sitemap.xml", "/favicon.ico", "/CNAME"];
 for (const path of [...legacyPaths, ...currentPaths]) {
   if (!existsSync(builtFileForPath(path))) failures.push(`missing page: ${path}`);

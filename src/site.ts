@@ -31,7 +31,7 @@ export const navigation: NavigationLink[] = [
   { title: "Mobile releases", href: "/mobile-releases/" },
   { title: "Writing", href: "/blog/" },
   { title: "Portfolio", href: "/portfolio/" },
-  { title: "Resume", href: "/resume/" },
+  { title: "Experience", href: "/experience/" },
 ];
 
 /** Something Keegan can be hired for, with its own page and a one-line summary for lists of services. */

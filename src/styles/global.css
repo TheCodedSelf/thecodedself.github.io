@@ -147,7 +147,7 @@ h3 {
   text-decoration: underline;
 }
 
-/* Four navigation links wrapped "Resume" onto its own line at phone width; tighter spacing keeps one row. */
+/* Four navigation links wrapped the last link onto its own line at phone width; tighter spacing keeps one row. */
 @media (max-width: 30rem) {
   .site-header nav ul {
     column-gap: 0.9rem;
@@ -593,10 +593,6 @@ h3 {
 
 .testimonial figcaption::before {
   content: "— ";
-}
-
-.resume-download {
-  text-align: center;
 }
 
 .skills-list {

@@ -11,6 +11,8 @@ export default defineConfig({
   redirects: {
     "/about/": "/#about",
     "/work-with-me/": "/#work-with-me",
+    // "Resume" read like a job application; the page is now Experience.
+    "/resume/": "/experience/",
     "/page2/": "/blog/page2/",
     "/page3/": "/blog/page3/",
     "/page4/": "/blog/page4/",
