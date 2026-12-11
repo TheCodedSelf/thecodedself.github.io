@@ -690,6 +690,16 @@ h3 {
   object-fit: contain;
 }
 
+/* The book cover was cropped from the promo banner; the radius hides the banner blue left in its rounded corners. */
+.portfolio-cover {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  height: auto;
+  margin-block: 1rem;
+  border-radius: 12px;
+}
+
 /* Wide wordmarks sit on white so dark lettering stays readable in dark mode. */
 .portfolio-logo {
   display: block;

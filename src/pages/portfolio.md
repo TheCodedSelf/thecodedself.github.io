@@ -55,6 +55,8 @@ Built with:
 
 ## iOS App Distribution & Best Practices
 
+<a href="https://www.kodeco.com/books/ios-app-distribution-best-practices/v1.0" target="_blank" rel="noopener"><img class="portfolio-cover" src="/assets/images/Portfolio/app-dist-book-cover.jpg" alt="Cover of iOS App Distribution &amp; Best Practices, by Pietro Rea and Keegan Rush" width="617" height="800" loading="lazy" /></a>
+
 <ul class="link-list">
   <li><a target="_blank" rel="noopener" href="https://www.kodeco.com/books/ios-app-distribution-best-practices/v1.0">The book</a></li>
 </ul>
