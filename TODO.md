@@ -25,7 +25,7 @@
 
 ### Older pages and links
 - [ ] Portfolio is stale (raywenderlich.com era). Choose: trim and refresh, or leave as it is.
-- [ ] Review the refreshed Experience page: skill ratings for the new Runway-era skills, the Runway description, and whether to keep the "smarter than Claude" line.
+- [ ] Review the refreshed Experience page: skill groups, their order and ratings (including the new Runway-era skills), the Runway description, and whether to keep the "smarter than Claude" line.
 - [ ] Keep or drop the Twitter and Medium links in the footer.
 
 ### Copy

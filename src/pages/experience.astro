@@ -1,0 +1,311 @@
+---
+// Experience: Keegan's skills, work history and education, for clients checking his track record.
+// Skills and jobs are accordions so the page stays short; see the script below for how they open.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WorkHistoryEntry from "../components/WorkHistoryEntry.astro";
+
+/** How well Keegan knows a skill, shown as filled dots: 1 (some exposure) to 5 (expert). */
+type SkillLevel = 1 | 2 | 3 | 4 | 5;
+
+/** One skill and its rating. */
+interface Skill {
+  name: string;
+  level: SkillLevel;
+}
+
+/** A group of related skills, listed most relevant first; the first three show while the group is collapsed. */
+interface SkillCategory {
+  name: string;
+  skills: Skill[];
+}
+
+const skillCategories: SkillCategory[] = [
+  {
+    name: "Releases & delivery",
+    skills: [
+      { name: "Release management", level: 5 },
+      { name: "App Store & Google Play", level: 5 },
+      { name: "CI/CD", level: 5 },
+      { name: "Other Android stores", level: 4 },
+      { name: "Git", level: 5 },
+      { name: "Unit testing", level: 5 },
+      { name: "UI testing", level: 4 },
+      { name: "Docker", level: 3 },
+      { name: "Datadog", level: 3 },
+      { name: "Bash", level: 3 },
+    ],
+  },
+  {
+    name: "Mobile & Apple",
+    skills: [
+      { name: "iOS", level: 5 },
+      { name: "Swift", level: 5 },
+      { name: "SwiftUI", level: 5 },
+      { name: "macOS", level: 5 },
+      { name: "Objective-C", level: 5 },
+      { name: "Core Data", level: 5 },
+      { name: "RxSwift", level: 4 },
+      { name: "React Native", level: 4 },
+      { name: "Android", level: 3 },
+    ],
+  },
+  {
+    name: "Backend & cloud",
+    skills: [
+      { name: "Go", level: 5 },
+      { name: "AWS", level: 4 },
+      { name: "AI integrations", level: 4 },
+      { name: "DynamoDB", level: 4 },
+      { name: "PostgreSQL", level: 3 },
+      { name: "Temporal", level: 3 },
+      { name: "Redis", level: 3 },
+      { name: "Node.js", level: 3 },
+      { name: "C#", level: 3 },
+      { name: "Python", level: 2 },
+      { name: "Java", level: 2 },
+    ],
+  },
+  {
+    name: "Web",
+    skills: [
+      { name: "React", level: 4 },
+      { name: "TypeScript", level: 4 },
+      { name: "Redux", level: 4 },
+      { name: "JavaScript", level: 4 },
+      { name: "HTML/CSS", level: 4 },
+      { name: "Vue.js", level: 2 },
+    ],
+  },
+  {
+    name: "Leadership & practice",
+    skills: [
+      { name: "Tech leadership", level: 4 },
+      { name: "Architecture", level: 4 },
+      { name: "Mentoring & teaching", level: 4 },
+      { name: "Agile", level: 5 },
+      { name: "JIRA", level: 5 },
+      { name: "Functional programming", level: 4 },
+    ],
+  },
+];
+
+// Collapsed, a group shows its three most relevant skills and a faded fourth that hints there's more.
+const collapsedPreviewCount = 4;
+---
+<BaseLayout title="Experience">
+  <article class="prose page">
+    <h1>Experience</h1>
+    <p>
+      Over a decade of building and shipping apps, and three and a half years building the release tooling behind
+      some of the world's best-known mobile teams. These days I work <a href="/#work-with-me">independently</a> with
+      teams across the EU and beyond.
+    </p>
+
+    <h2>Skills</h2>
+    <div class="accordion skill-groups" data-accordion>
+      {skillCategories.map((category) => (
+        <details class="accordion-item skill-group">
+          <summary>
+            <span class="skill-group-name">{category.name}</span>
+            <ul class="skills-list skills-preview" aria-hidden="true">
+              {category.skills.slice(0, collapsedPreviewCount).map((skill) => (
+                <li data-level={skill.level}>{skill.name}</li>
+              ))}
+            </ul>
+          </summary>
+          <div class="accordion-body">
+            <ul class="skills-list" aria-label={`${category.name} skills, rated 1 to 5`}>
+              {category.skills.map((skill) => (
+                <li data-level={skill.level}>
+                  {skill.name} <span class="visually-hidden">({skill.level} of 5)</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <h2>Work History</h2>
+    <div class="accordion work-history" data-accordion>
+      <WorkHistoryEntry company="Independent" role="Fractional release manager and consultant" dates="July 2026 - Present" location="Poznań, Poland · Remote">
+        <p>
+          I help mobile teams make <a href="/mobile-releases/">releases</a> easier to run, easier to see and easier to
+          hand over, and take on backend, mobile and other tech projects where I can help.
+        </p>
+      </WorkHistoryEntry>
+
+      <WorkHistoryEntry company="Runway" role="Software Engineer, Tech Lead" dates="Dec 2022 - June 2026" location="New York, USA · Remote">
+        <p>
+          Full-stack Go and React engineer and tech lead at <a href="https://runway.team/" rel="noopener">Runway</a>,
+          streamlining mobile app releases for some of the most recognized mobile app teams in the world. I worked
+          across the platform: automating builds, App Store and Google Play submissions and rollouts, bringing release
+          status together across the tools teams already use, and integrating AI into release workflows. The backend
+          ran on AWS, with DynamoDB, Lambda and Temporal doing much of the heavy lifting.
+        </p>
+        <p>Once described by our CTO as "smarter than Claude" (Sonnet, not Opus).</p>
+      </WorkHistoryEntry>
+
+      <WorkHistoryEntry company="ShotFlow" role="Lead iOS & macOS Developer" dates="March 2018 - Dec 2022" location="Remote" logo="/assets/images/Resume/ShotFlow.png">
+        <p>
+          A remote position for a US-based company as the team lead for iOS and macOS. Created and maintained the
+          ShotFlow iOS app and took over development of the macOS app. Led the growing iOS/macOS team, overseeing the
+          apps' architectural direction.
+        </p>
+        <p>
+          Toured the facilities of photo studios across the US to understand their pain points and drive the iOS and
+          macOS product roadmap. Managed the recruitment process for developers and QA testers. Served as JIRA
+          administrator and scrum master.
+        </p>
+      </WorkHistoryEntry>
+
+      <WorkHistoryEntry company="raywenderlich.com, now Kodeco" role="Author, iOS Team" dates="Feb 2018 - Dec 2022" location="Remote">
+        <p>
+          I wrote tutorials for the most popular iOS tutorial site on the internet, including
+          <em>Enum-Driven TableView Development</em>, and co-authored the book
+          <a href="https://www.kodeco.com/books/ios-app-distribution-best-practices/v1.0" rel="noopener"><cite>iOS App Distribution &amp; Best Practices</cite></a>.
+        </p>
+      </WorkHistoryEntry>
+
+      <WorkHistoryEntry company="Freelance" role="Software Developer" dates="2018" location="Remote">
+        <p>
+          I worked closely with clients to provide iOS, React Native, and Node.js solutions for their business needs. I
+          also built roadmaps and provided consulting to clients while developing their mobile solutions.
+        </p>
+      </WorkHistoryEntry>
+
+      <WorkHistoryEntry company="Entelect" role="Intermediate Software Engineer" dates="Apr 2016 - Feb 2018" location="Johannesburg, South Africa" logo="/assets/images/Resume/EntelectLogo.jpg">
+        <p>I worked on a major South African bank's iOS app using Objective-C, Swift, and the RxSwift framework.</p>
+        <p>
+          I played a role in preparing the app for Swift compatibility and took on other tasks that improved the
+          architecture of our code base as it grew. I also mentored other developers in the adoption of the Swift
+          programming language as well as the usage of more advanced development practices suited for large, complex
+          applications.
+        </p>
+        <p>
+          I encouraged the growth of the iOS development skills at Entelect by creating an internal iOS learning course
+          for other employees and presenting iOS development workshops for teams based at other clients to help them
+          get started.
+        </p>
+      </WorkHistoryEntry>
+
+      <WorkHistoryEntry company="Seecrypt" role="Mobile Software Developer" dates="Dec 2014 - Mar 2016" location="Centurion, South Africa" logo="/assets/images/Resume/SeecryptLogo.png">
+        <p>Developed secure messaging and calling applications for iOS (Objective-C), Mac (Swift), and Windows Phone (C#).</p>
+        <p>
+          I initially joined the Windows Phone team. While at Seecrypt, I learned Objective-C, Swift, and iOS
+          development. This led to me working on the Objective-C iOS app and the Swift Mac OS X app.
+        </p>
+        <p>
+          I worked to improve our development environment by writing build and deployment scripts as well as setting up
+          Continuous Integration through Atlassian Bamboo.
+        </p>
+      </WorkHistoryEntry>
+
+      <WorkHistoryEntry company="K2" role="Software Engineer" dates="Aug 2013 - July 2014" location="Johannesburg, South Africa" logo="/assets/images/Resume/K2Logo.png">
+        <p>
+          I joined K2 while studying for my degree where I converted a Windows Forms app to a more modern Silverlight
+          application in C#. Focusing on UI and user experience tasks gave me keen attention to detail while I also
+          developed skills in troubleshooting and debugging.
+        </p>
+      </WorkHistoryEntry>
+    </div>
+
+    <h2>Education</h2>
+    <div class="resume-entry">
+      <img class="resume-logo" src="/assets/images/Resume/Heriot-WattLogo.png" alt="" width="64" height="64" loading="lazy" />
+      <div>
+        <h3>Heriot-Watt University</h3>
+        <p class="resume-role">Bachelor of Science in Computer Systems (2014)</p>
+      </div>
+    </div>
+    <p>
+      My degree was obtained through Heriot-Watt University based in Edinburgh, Scotland. I attended remotely via
+      <a rel="noopener" href="https://www.cti.ac.za/">CTI Education Group</a>.
+    </p>
+    <p>
+      Some of my favourite courses were Software Engineering, Database Design Concepts, Operations Management,
+      Knowledge Management, Program Design, and Hardware Essentials.
+    </p>
+
+    <h2>Languages</h2>
+    <p>English (native), Afrikaans and Polish (limited working).</p>
+  </article>
+</BaseLayout>
+
+<script>
+  // Accordion behaviour for the skill groups and work history. Each group keeps one item open at a time.
+  // Native <details> stays the control, so keyboard, touch and screen readers work, and without JavaScript
+  // every item still opens and closes on its own. Opening on hover is only for mouse users.
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  // A short dwell before hover opens an item, so sweeping the pointer across the page doesn't open everything.
+  const hoverIntentMs = 150;
+  // A click soon after hover opened an item is the visitor trying to open it, not asking to close it.
+  const clickAfterHoverGraceMs = 800;
+
+  const runningAnimations = new WeakMap<HTMLDetailsElement, Animation>();
+  const openedByHoverAt = new WeakMap<HTMLDetailsElement, number>();
+
+  const bodyOf = (item: HTMLDetailsElement) => item.querySelector<HTMLElement>(".accordion-body")!;
+
+  function animateItem(item: HTMLDetailsElement, shouldOpen: boolean) {
+    runningAnimations.get(item)?.cancel();
+    if (prefersReducedMotion.matches) {
+      item.open = shouldOpen;
+      return;
+    }
+    const body = bodyOf(item);
+    if (shouldOpen) {
+      item.open = true;
+      const animation = body.animate(
+        [{ height: "0px", opacity: 0 }, { height: `${body.scrollHeight}px`, opacity: 1 }],
+        { duration: 260, easing: "ease-out" },
+      );
+      runningAnimations.set(item, animation);
+    } else {
+      const animation = body.animate(
+        [{ height: `${body.offsetHeight}px`, opacity: 1 }, { height: "0px", opacity: 0 }],
+        { duration: 200, easing: "ease-in" },
+      );
+      animation.onfinish = () => (item.open = false);
+      runningAnimations.set(item, animation);
+    }
+  }
+
+  function openOnly(item: HTMLDetailsElement, items: HTMLDetailsElement[]) {
+    for (const other of items) {
+      if (other !== item && other.open) animateItem(other, false);
+    }
+    if (!item.open) animateItem(item, true);
+  }
+
+  for (const group of document.querySelectorAll<HTMLElement>("[data-accordion]")) {
+    const items = [...group.querySelectorAll<HTMLDetailsElement>(":scope > details")];
+    for (const item of items) {
+      const summary = item.querySelector("summary")!;
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        const justOpenedByHover = Date.now() - (openedByHoverAt.get(item) ?? 0) < clickAfterHoverGraceMs;
+        if (item.open && justOpenedByHover) return;
+        if (item.open) animateItem(item, false);
+        else openOnly(item, items);
+      });
+
+      // pointermove rather than pointerenter: when an item above closes, the page shifts under a still pointer,
+      // and that shouldn't open whichever item slid beneath it.
+      let hoverTimer: number | undefined;
+      item.addEventListener("pointermove", () => {
+        if (!canHover.matches || item.open || hoverTimer) return;
+        hoverTimer = window.setTimeout(() => {
+          hoverTimer = undefined;
+          openedByHoverAt.set(item, Date.now());
+          openOnly(item, items);
+        }, hoverIntentMs);
+      });
+      item.addEventListener("pointerleave", () => {
+        window.clearTimeout(hoverTimer);
+        hoverTimer = undefined;
+      });
+    }
+  }
+</script>

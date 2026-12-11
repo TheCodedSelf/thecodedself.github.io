@@ -1,0 +1,27 @@
+---
+// One job in the Experience page's work history: a collapsed header (who, role, when, where) that opens to the details.
+interface Props {
+  company: string;
+  role: string;
+  dates: string;
+  location: string;
+  /** Path to a company logo; the logo is decorative because the company name sits beside it. */
+  logo?: string;
+}
+const { company, role, dates, location, logo } = Astro.props;
+---
+<details class="accordion-item work-entry">
+  <summary>
+    <span class="resume-entry">
+      {logo && <img class="resume-logo" src={logo} alt="" width="64" height="64" loading="lazy" />}
+      <span>
+        <h3>{company}</h3>
+        <span class="resume-role">{role} ({dates})</span>
+        <span class="resume-location">{location}</span>
+      </span>
+    </span>
+  </summary>
+  <div class="accordion-body">
+    <slot />
+  </div>
+</details>

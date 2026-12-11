@@ -659,6 +659,137 @@ h3 {
   padding: 4px;
 }
 
+/* Experience accordions: skill groups and work history open one at a time (behaviour in experience.astro). */
+.accordion {
+  border-top: 1px solid var(--border);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion-item summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that turns when open; the open state is also announced by <details> itself. */
+.accordion-item summary::after {
+  content: "" / "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.accordion-item[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.accordion-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Clipped so the height animation reveals content instead of letting it spill over the next item. */
+.accordion-body {
+  overflow: clip;
+}
+
+.accordion-body > :last-child {
+  margin-bottom: 1rem;
+}
+
+.skill-group-name {
+  flex: none;
+  width: 11rem;
+  font-weight: 600;
+}
+
+/* Collapsed preview: one line of the top skills, faded at the end so the cut-off fourth reads as "more". */
+.skills-preview {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+  margin: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, #000 calc(100% - 5rem), transparent);
+  transition: opacity 0.2s ease;
+}
+
+/* Names only while collapsed; ratings appear once the group opens. */
+.skills-preview li {
+  flex: none;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Matches the rating rules' specificity (.skills-list li[data-level]) so the dots really are hidden. */
+.skills-list.skills-preview li[data-level]::after {
+  content: none;
+}
+
+.skills-preview li:nth-child(4) {
+  opacity: 0.45;
+}
+
+.skill-group[open] .skills-preview {
+  opacity: 0;
+}
+
+.work-entry .resume-entry {
+  margin-top: 0;
+}
+
+.work-entry .resume-role,
+.work-entry .resume-location {
+  display: block;
+}
+
+/* On phones the preview gets its own line under the group name, so more than one skill shows. */
+@media (max-width: 34rem) {
+  .skill-group summary {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .skill-group-name {
+    width: auto;
+    flex: 1;
+  }
+
+  .skills-preview {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  /* Its own line here, so take it away when open rather than leave a blank row. */
+  .skill-group[open] .skills-preview {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-item summary::after,
+  .skills-preview {
+    transition: none;
+  }
+}
+
 .resume-role {
   font-weight: 600;
 }
