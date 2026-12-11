@@ -3,7 +3,7 @@ layout: ../layouts/PageLayout.astro
 title: Portfolio
 ---
 
-Apps I've built and shipped, the book I co-wrote and some of my older open-source work. For client work, see [Experience](/experience/).
+Apps I've built and shipped, for myself and for clients, the book I co-wrote and some of my older open-source work. For client work, see [Experience](/experience/).
 
 ## Retro Keypad
 
@@ -35,6 +35,23 @@ Built with:
 </ul>
 
 Type ordinary text and get runes instantly. Rune Writer supports Elder Futhark, Younger Futhark and Anglo-Saxon runes, explains each rune, translates runes back to text and includes a keyboard for typing runes anywhere. It works fully offline.
+
+## Poetics
+
+<div class="gallery">
+  <a href="/assets/images/Portfolio/poetics1.jpg"><img src="/assets/images/Portfolio/poetics1.jpg" alt="The Poetics home screen with a carousel of photo poems" loading="lazy" /></a>
+  <a href="/assets/images/Portfolio/poetics2.jpg"><img src="/assets/images/Portfolio/poetics2.jpg" alt="A finished Poetics poem, the words &quot;a machine made of words&quot; over a sunset sky" loading="lazy" /></a>
+</div>
+
+<ul class="link-list">
+  <li><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/poetics/id543995959">App Store</a></li>
+</ul>
+
+A visual poetry app for iPhone. Take or choose a photo, add your words, pick the type and a filter, and arrange it all on a canvas to share. Poetics is a long-running client of mine; I've helped build and maintain the iOS app for many years.
+
+Built with:
+- SpriteKit for the word canvas, with gestures for moving, aligning and editing words
+- Photo filters and a choice of typefaces for each poem
 
 ## iOS App Distribution & Best Practices
 
