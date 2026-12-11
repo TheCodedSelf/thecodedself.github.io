@@ -25,3 +25,4 @@
 - 2026-12-11: Portfolio adds Poetics, a long-running client app, with two in-app screenshots; the intro now says the apps are for myself and for clients.
 - 2026-12-11: The header's "Mobile releases" link became a "Work with me" menu listing every service, with mobile release management accented and summarized, per owner direction to steer visitors there. It opens on hover for mouse users and on click, tap or keyboard; Escape or clicking away closes it.
 - 2026-12-11: Work history logos: K2 and Seecrypt are cropped to their icons (the wide wordmarks shrank or squashed in the square slot), Kodeco and Runway use their app icons, and Independent shows the owner's photo, round.
+- 2026-12-11: Entelect's work history logo is cropped to its swirl icon so it no longer looks small beside the others.
