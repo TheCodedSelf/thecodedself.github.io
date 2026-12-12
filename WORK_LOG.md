@@ -36,3 +36,4 @@
 - 2026-12-11: Went live: merged `astro-migration` into `master` (merge commit, so rollback is one revert) and pushed; build and `verify-urls` passed locally first. Pages source still has to be switched to GitHub Actions by the owner.
 - 2026-12-11: Blog archive intro rewritten by the owner, in their own voice.
 - 2026-12-11: Fixed "Swfit" typo in the blog intro.
+- 2026-12-12: New site icon, per owner request (the old one was a generic star): a "K_" terminal prompt in a framed dark window, with the grey frame keeping it visible on dark tabs. `public/favicon.svg` is the master; `npm run favicons` rebuilds `favicon.ico` (16/32/48px, still served for old browsers and feed readers) and the 180px `apple-touch-icon.png` with `sharp`, now a declared dev dependency rather than borrowed from Astro.

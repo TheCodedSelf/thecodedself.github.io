@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Site icon: a "K_" terminal prompt in a framed dark window. The grey frame keeps the dark tile visible on dark browser tabs.
+       Master for favicon.ico and apple-touch-icon.png: after changing this, run `npm run favicons`. -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#1c1d1f" stroke="#55585f" stroke-width="3"/>
+  <path d="M15 13V43M17.2 30L35 13M24 23.5L36.5 43" fill="none" stroke="#e8e8e6" stroke-width="7.5"/>
+  <rect x="40" y="44" width="12" height="8" fill="#f0875a"/>
+</svg>

@@ -35,6 +35,7 @@ slug: "some-title"
 
 - `npm run build && npm run verify-urls`: confirms every URL the old Jekyll site published (`scripts/legacy-urls.txt`) still exists as a page or redirect, the current archive pages exist, and internal links (including redirect targets) resolve.
 - `npm run check`: type-checks the site.
+- `npm run favicons`: after editing `public/favicon.svg`, rebuilds `favicon.ico` and `apple-touch-icon.png` from it. Commit all three.
 
 ## Deploy
 
